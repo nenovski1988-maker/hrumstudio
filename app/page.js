@@ -41,6 +41,21 @@ const work = [
   },
 ];
 
+const tours = [
+  {
+    index: "01 — TIHIYA VRAH",
+    title: "A hotel you can walk through — and talk to.",
+    description:
+      "A concept virtual tour of a fictional Rhodope spa hotel: 360° lobby, room, restaurant and spa, a panoramic glass elevator with a moving view, and Vela — an AI concierge that answers guest questions and walks them through the hotel.",
+    tags: ["360° virtual tour", "AI concierge", "Concept demo"],
+    status: "CONCEPT DEMO",
+    visual: "fill-tour",
+    image: "/tihiya-vrah-hero.jpg",
+    href: "/demo/tihiya-vrah",
+    external: true,
+  },
+];
+
 const products = [
   {
     index: "01 — SHOTFACTORY",
@@ -160,6 +175,7 @@ export default function Home() {
           <div className="nav-links">
             <a href="#work">WORK</a>
             <a href="#products">PRODUCTS</a>
+            <a href="#tours">TOURS</a>
             <a href="#help">FIX &amp; IMPROVE</a>
             <a href="#about">ABOUT</a>
           </div>
@@ -265,6 +281,35 @@ product.
           </div>
 
           <CaseCarousel items={products} />
+        </div>
+      </section>
+
+
+      {/* =====================================================
+          VIRTUAL TOURS
+      ===================================================== */}
+
+      <section className="work" id="tours">
+        <div className="wrap">
+          <div className="work-head">
+            <h2>Step inside before you book.</h2>
+
+            <p>
+              360° virtual tours with an AI concierge for hotels, spas and
+              venues. Walk through the demo — the hotel is fictional, the
+              experience is real.
+            </p>
+          </div>
+
+          <CaseCarousel items={tours} />
+
+          <div className="capabilities-cta">
+            <p>Run a hotel, spa or venue? I can build one for yours.</p>
+
+            <a className="btn btn-primary" href="#contact">
+              Start a project
+            </a>
+          </div>
         </div>
       </section>
 

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тихия връх — виртуален тур</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pannellum.css">
+<style>
+/* VOICE: тих, топъл, планински — като брошура на бутиков хотел
+   IDEA: самата панорама е страницата; интерфейсът е като месингова табела
+   PICTURE: 360° сцената на цял екран
+   COLOUR and TYPE: тъмно дърво #1c1611, мед #c8874a, топло бяло; Cormorant + Manrope
+   LAYOUT: панорама на цял екран, марка горе вляво, сцени долу, Вела вдясно, панел на асансьора вляво */
+:root{color-scheme:dark;--wood:#1c1611;--wood2:#2a211a;--cu:#c8874a;--cu2:#e2a86d;--ink:#f6efe6;--mute:#c9bcae}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--wood);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
+#pano{position:fixed;inset:0;transition:filter .5s}
+body.riding #pano{filter:blur(3px) brightness(.92)}
+.pnlm-load-box{background:rgba(28,22,17,.9)!important;border-radius:14px!important}
+.glass{background:rgba(28,22,17,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(200,135,74,.35)}
+.brand{position:fixed;top:14px;left:14px;padding:10px 16px;border-radius:14px;z-index:5}
+.brand b{display:block;font:600 24px/1.05 'Cormorant Garamond',serif;letter-spacing:.01em}
+.brand span{font-size:12.5px;color:var(--mute)}
+.demo{position:fixed;top:14px;right:14px;padding:7px 12px;border-radius:999px;font-size:12.5px;color:var(--mute);z-index:5}
+.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;z-index:5;max-width:calc(100vw - 24px);overflow-x:auto}
+.bar button{flex:none;font:500 14px Manrope,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.bar button[aria-current=true]{background:var(--cu);color:#1c1611}
+.bar button:disabled{color:#8d8073;cursor:default}
+button:focus-visible{outline:2px solid var(--cu2);outline-offset:2px}
+.vela-btn{position:fixed;right:16px;bottom:84px;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer;min-height:52px}
+.av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--cu2),var(--cu) 55%,#8a5427);display:grid;place-items:center;font:600 18px 'Cormorant Garamond',serif;color:#1c1611}
+.panel{position:fixed;right:16px;bottom:146px;width:min(390px,calc(100vw - 32px));border-radius:18px;padding:16px;z-index:7;display:none}
+.panel.open{display:block}
+.panel h2{margin:0 0 2px;font:600 22px/1.1 'Cormorant Garamond',serif}
+.panel p{margin:8px 0;color:var(--mute);font-size:14px}
+.msg{background:var(--wood2);border-radius:12px 12px 12px 4px;padding:10px 12px;color:var(--ink)!important}
+.panel .row{display:flex;gap:8px;margin-top:10px}
+.panel input{flex:1;font:16px Manrope,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #4a3c30;background:#15100c;color:var(--ink)}
+.panel .sub{margin:0;font-size:12.5px}
+.log{max-height:min(44vh,340px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0 10px;padding-right:2px}
+.m{padding:9px 12px;font-size:14px;line-height:1.45;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.v{background:var(--wood2);border-radius:12px 12px 12px 4px;align-self:flex-start;color:var(--ink)}
+.m.u{background:var(--cu);color:#1c1611;align-self:flex-end;border-radius:12px 12px 4px 12px}
+.m.note{background:transparent;border:1px dashed rgba(200,135,74,.5);color:var(--mute);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:500 13px Manrope,sans-serif;border:1px solid rgba(200,135,74,.5);background:transparent;color:var(--ink);border-radius:999px;padding:7px 11px;cursor:pointer;min-height:36px}
+.send{flex:none;width:46px;border:0;border-radius:10px;background:var(--cu);color:#1c1611;font-size:16px;cursor:pointer}
+.send:disabled{opacity:.5}
+.panel .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:transparent;color:var(--mute);font-size:20px;cursor:pointer;border-radius:8px}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;z-index:8;opacity:0;transition:opacity .3s;pointer-events:none;font-size:14px;text-align:center;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1}
+/* панел на асансьора */
+.lift{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:6;width:150px;padding:14px 12px;border-radius:18px;display:none;background:linear-gradient(160deg,#b98a4e,#8f6534);border:1px solid #e2b77d;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.lift.on{display:block}
+.lift .scr{background:#141010;border-radius:8px;padding:8px;text-align:center;margin-bottom:12px;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.lift .scr b{display:block;font:600 34px/1 Manrope,sans-serif;color:#ffb35c;text-shadow:0 0 10px rgba(255,150,60,.6)}
+.lift .scr small{font-size:11.5px;color:#d6b48d}
+.lift button{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;padding:6px;border:0;background:transparent;color:#1c1611;font:600 13px Manrope,sans-serif;cursor:pointer;text-align:left;min-height:44px;border-radius:10px}
+.lift button i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:radial-gradient(circle at 40% 35%,#f3d6a6,#c99a5c 60%,#8a6130);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 1px 1px #fff4;color:#2a1c0e}
+.lift button.here i{box-shadow:0 0 0 2px #ffb35c,0 0 12px #ffb35c}
+.lift button:disabled{opacity:.55;cursor:default}
+/* 3D асансьор */
+#l3{position:fixed;inset:0;z-index:4;display:none;background:#000}
+#l3.on{display:block}
+#l3c{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#l3c:active{cursor:grabbing}
+#l3hs{position:absolute;inset:0;pointer-events:none}
+#l3hs .hs{position:absolute;pointer-events:auto;left:0;top:0}
+#l3hs .disp{position:absolute;left:0;top:0;margin:0;transform:translate(-50%,-50%)}
+/* горещи точки */
+.hs{width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;cursor:pointer;background:rgba(28,22,17,.55);border:2px solid var(--cu2);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(226,168,109,.6);animation:pulse 2.4s infinite}
+.hs::before{content:"";width:12px;height:12px;border-top:3px solid var(--ink);border-right:3px solid var(--ink);transform:rotate(-45deg) translate(-2px,2px)}
+.hs.info::before{content:"i";width:auto;height:auto;border:0;transform:none;font:600 20px 'Cormorant Garamond',serif;color:var(--ink)}
+.hs.talk{background:var(--cu)}.hs.talk::before{content:"В";width:auto;height:auto;border:0;transform:none;font:600 20px 'Cormorant Garamond',serif;color:#1c1611}
+.hs span{position:absolute;bottom:54px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(28,22,17,.85);border:1px solid rgba(200,135,74,.45);padding:6px 10px;border-radius:8px;font:500 13.5px Manrope,sans-serif;color:var(--ink);pointer-events:none}
+.disp{width:24px;height:30px;margin:-15px 0 0 -12px;display:grid;place-items:center;font:600 20px/1 Manrope,sans-serif;color:#ffb35c;text-shadow:0 0 8px rgba(255,150,60,.8);pointer-events:none}
+body.riding .hs{display:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,168,109,.55)}70%{box-shadow:0 0 0 14px rgba(226,168,109,0)}100%{box-shadow:0 0 0 0 rgba(226,168,109,0)}}
+@media (prefers-reduced-motion:reduce){.hs{animation:none}body.riding #pano{filter:none}}
+@media (max-width:600px){.brand b{font-size:20px}.demo{top:auto;bottom:76px;left:16px;right:auto}.vela-btn{bottom:120px}.panel{bottom:182px}.lift{top:auto;bottom:126px;transform:none;width:132px;padding:10px}.lift .scr b{font-size:26px}}
+</style>
+</head>
+<body>
+<div id="pano" role="img" aria-label="360° панорама на хотела"></div>
+<div class="brand glass"><b>Тихия връх</b><span>Спа хотел 4* · Велинград</span></div>
+<div class="demo glass">Концептуално демо · хотелът е измислен</div>
+
+<div id="l3"><canvas id="l3c" aria-label="Панорамен асансьор, 3D изглед"></canvas><div id="l3hs"></div></div>
+
+<nav class="bar glass" id="bar" aria-label="Сцени"></nav>
+
+<aside class="lift" id="lift" aria-label="Панел на асансьора">
+  <div class="scr"><b id="scrNum">П</b><small id="scrTxt">Рецепция</small></div>
+  <div id="liftBtns"></div>
+</aside>
+
+<button class="vela-btn glass" id="velaBtn" aria-expanded="false" aria-controls="panel"><span class="av">В</span>Попитай Вела</button>
+<section class="panel glass" id="panel" aria-label="Асистентът Вела">
+  <button class="x" id="closeP" aria-label="Затвори">×</button>
+  <h2>Вела</h2>
+  <p class="sub">AI рецепционистка · демо версия</p>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="row" id="askF"><input id="askI" placeholder="Попитайте Вела…" aria-label="Въпрос към Вела" autocomplete="off" maxlength="400"><button class="send" aria-label="Изпрати">➤</button></form>
+</section>
+<div class="toast glass" id="toast" role="status"></div>
+
+<script src="pannellum.js"></script>
+<script src="three.min.js"></script>
+<script>
+{
+const SCENES=[
+  {id:'otvan',name:'Отвън',ready:true},
+  {id:'recepcia',name:'Рецепция',ready:true},
+  {id:'lift',name:'Асансьор',ready:true},
+  {id:'koridor',name:'Етаж 2 · стаи',ready:true},
+  {id:'staya',name:'Стая 204',ready:true},
+  {id:'restorant',name:'Ресторант',ready:true},
+  {id:'spa',name:'СПА',ready:true},
+  {id:'vanshen',name:'Външен басейн',ready:true}
+];
+// етажи: h = височина на кабината спрямо пейзажа, изход и накъде гледаш при излизане
+const FLOORS=[
+  {key:'3',label:'Етаж 3',sub:'скоро',ready:false},
+  {key:'2',label:'Етаж 2',sub:'Стаи',ready:true,h:0.8,exit:'koridor',exitYaw:159},
+  {key:'П',label:'Рецепция',sub:'Лоби',ready:true,h:-4.2,exit:'recepcia',exitYaw:-51},
+  {key:'-1',label:'СПА',sub:'Басейн · сауна',ready:true,h:-8.6,exit:'spa',exitYaw:-78}
+];
+const fByKey=k=>FLOORS.find(f=>f.key===k);
+
+const toast=document.getElementById('toast');let tt;
+function say(t,ms){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),ms||2600)}
+const panel=document.getElementById('panel'),vb=document.getElementById('velaBtn');
+function openVela(o){panel.classList.toggle('open',o);vb.setAttribute('aria-expanded',o);if(o&&typeof greet==='function'){greet();if(matchMedia('(pointer:fine)').matches)setTimeout(()=>{try{document.getElementById('askI').focus({preventScroll:true})}catch(e){}},50)}}
+vb.onclick=()=>openVela(!panel.classList.contains('open'));
+document.getElementById('closeP').onclick=()=>openVela(false);
+
+function mk(div,a){
+  div.classList.add('hs');if(a.kind)div.classList.add(a.kind);
+  const s=document.createElement('span');s.textContent=a.label;div.appendChild(s)
+}
+function H(pitch,yaw,label,opts){
+  const a={label,kind:opts.kind||''};
+  const h={pitch,yaw,cssClass:'hsw',createTooltipFunc:mk,createTooltipArgs:a};
+  if(opts.scene){h.type='scene';h.sceneId=opts.scene;h.targetYaw=opts.yaw??'sameAzimuth';h.targetPitch=0}
+  else{h.type='info';if(opts.click)h.clickHandlerFunc=opts.click}
+  return h
+}
+const soon=n=>()=>say(n+' — сцената предстои');
+function enter(){
+  const v=window.__tour;if(!v)return;
+  document.body.classList.add('riding');
+  v.lookAt(-5,32,38,1300);
+  setTimeout(()=>{v.loadScene('recepcia',0,110,100);setTimeout(()=>document.body.classList.remove('riding'),900)},1350);
+}
+const base={type:'equirectangular',hfov:100,minHfov:50,maxHfov:115,minPitch:-62,maxPitch:68,autoLoad:true};
+
+const viewer=pannellum.viewer('pano',{
+  default:{firstScene:'otvan',sceneFadeDuration:900,showControls:false,compass:false},
+  scenes:{
+    otvan:Object.assign({},base,{panorama:'otvan.jpg',yaw:32,pitch:8,hfov:115,hotSpots:[
+      H(-5,32,'Влез в хотела',{click:enter}),
+      H(16,32,'Тихия връх',{kind:'info',click:()=>say('Спа хотел 4* · 62 стаи · собствен минерален извор · обновен през 2024 г.',4500)}),
+      H(-2,-120,'Гледка към Велинград',{kind:'info',click:()=>say('Хотелът е на хълм на 1,8 км от центъра, на около 820 м надморска височина',4500)}),
+      H(-12,-100,'Паркинг',{kind:'info',click:()=>say('Безплатен паркинг за 70 коли · 2 зарядни станции за електромобили',4000)})
+    ]}),
+    recepcia:Object.assign({},base,{panorama:'recepcia.jpg',yaw:38,pitch:-2,hotSpots:[
+      H(-8,64,'Говорете с Вела',{kind:'talk',click:()=>openVela(true)}),
+      H(-1,-2.5,'Изход · пред хотела',{scene:'otvan',yaw:-148}),
+      H(0,128.6,'Панорамен асансьор',{click:()=>openLift('П')}),
+      H(-1,162,'Стълби към стаите',{scene:'koridor',yaw:30}),
+      H(4,-155,'Ресторант „Огнището“',{scene:'restorant',yaw:0}),
+      H(-3,-97,'Лоби с камина',{kind:'info',click:()=>say('Лоби бар „Медено котле“ · 10:00–00:00')})
+    ]}),
+    vanshen:Object.assign({},base,{panorama:'vanshen.jpg',yaw:0,pitch:-4,hotSpots:[
+      H(0,-121,'Обратно в СПА-то',{scene:'spa',yaw:168}),
+      H(-12,0,'Външен минерален басейн',{kind:'info',click:()=>say('Външен минерален басейн · 36 °C · отворен целогодишно, и през зимата',4500)}),
+      H(5,40,'Гледка към Родопите',{kind:'info',click:()=>say('Изглед към гористите хълмове над Велинград',3500)}),
+      H(-10,150,'Шезлонги',{kind:'info',click:()=>say('Шезлонги и хавлии · бар край басейна 10:00–19:00',4000)})
+    ]}),
+    spa:Object.assign({},base,{panorama:'spa.jpg',yaw:0,pitch:-6,hotSpots:[
+      H(6,102,'Панорамен асансьор',{click:()=>openLift('-1')}),
+      H(8,-12,'Към външния басейн',{scene:'vanshen',yaw:0}),
+      H(4,155,'Сауни',{kind:'info',click:()=>say('Финландска сауна, биосауна, парна баня и солна стая · включени в нощувката',4500)}),
+      H(-20,0,'Минерален басейн',{kind:'info',click:()=>say('Вътрешен минерален басейн 18 × 8 м · 32 °C · собствен сондаж',4500)}),
+      H(-10,-138,'СПА „Извор“',{kind:'info',click:()=>say('Работно време 08:00–21:00 · процедури 09:00–20:00 · от 18:00 само за възрастни',5000)})
+    ]}),
+    restorant:Object.assign({},base,{panorama:'restorant.jpg',yaw:-60,pitch:-3,hotSpots:[
+      H(0,94,'Към лобито',{scene:'recepcia',yaw:25}),
+      H(-5,28,'Огнището',{kind:'info',click:()=>say('Ресторант „Огнището“ · родопска и средиземноморска кухня · 120 места + лятна тераса',4500)}),
+      H(-12,148,'Бюфет',{kind:'info',click:()=>say('Закуска 07:30–10:30 (бюфет, включена) · Обяд 12:30–15:00 · Вечеря 18:30–22:00',5000)}),
+      H(0,-40,'Винена витрина',{kind:'info',click:()=>say('Подбрани български вина от Тракия и Мелник',3500)}),
+      H(-15,-112,'Специалитети',{kind:'info',click:()=>say('Пататник, чеверме в събота вечер, родопска баница, пъстърва на скара',4500)})
+    ]}),
+    staya:Object.assign({},base,{panorama:'staya.jpg',yaw:20,pitch:-4,hotSpots:[
+      H(0,-162,'Излез в коридора',{scene:'koridor',yaw:-20}),
+      H(0,20,'Балкон с гледка',{kind:'info',click:()=>say('Балкон с изглед към долината и Родопите',3500)}),
+      H(0,158,'Баня',{kind:'info',click:()=>say('Баня с душ кабина и подово отопление',3500)}),
+      H(-14,-40,'За стаята',{kind:'info',click:()=>say('Двустайна „Панорама“ · 26 м² · до 2 възрастни + 1 дете · от 108 € на нощ със закуска и СПА',5000)})
+    ]}),
+    koridor:Object.assign({},base,{panorama:'koridor.jpg',yaw:0,pitch:-2,hotSpots:[
+      H(-2,-21,'Панорамен асансьор',{click:()=>openLift('2')}),
+      H(-12,25,'Надолу към рецепцията',{scene:'recepcia',yaw:-2.5}),
+      H(0,52,'Нагоре към етаж 3',{kind:'info',click:soon('Етаж 3')}),
+      H(-2,-84,'Стая 204 · Панорама',{scene:'staya',yaw:20}),
+      H(-2,83,'Стая 205 · Гора',{kind:'info',click:soon('Стаята')})
+    ]})
+  }
+});
+
+
+// ---------- 3D панорамен асансьор ----------
+const D=Math.PI/180;
+const L={on:false,yaw:150,pitch:0,hfov:100,floor:null,h:-2.6,riding:false};window.__L=L;
+const l3=document.getElementById('l3'),cv=document.getElementById('l3c'),hsLayer=document.getElementById('l3hs');
+const lift=document.getElementById('lift'),btns=document.getElementById('liftBtns'),scrNum=document.getElementById('scrNum'),scrTxt=document.getElementById('scrTxt');
+let G=null;
+function init3(){
+  if(G)return G;
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(70,1,0.1,500);cam.rotation.order='YXZ';
+  const tl=new THREE.TextureLoader();
+  // пейзаж върху цилиндър
+  const RAD=10,HGT=70,RS=180,HS=200,ROT=157.4;
+  const cg=new THREE.CylinderGeometry(RAD,RAD,HGT,RS,HS,true);
+  const cu=cg.attributes.uv,cp=cg.attributes.position;
+  for(let i=0;i<cu.count;i++){const ix=i%(RS+1);cu.setXY(i,1-ix/RS-ROT/360,0.5+Math.atan(cp.getY(i)/RAD)/Math.PI)}
+  const lt=tl.load('peyzazh.jpg',()=>{G.ready.l=1;check()});lt.wrapS=THREE.RepeatWrapping;lt.anisotropy=4;
+  const land=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({map:lt,side:THREE.DoubleSide}));
+  land.renderOrder=0;scene.add(land);
+  // кабината с прозрачни стъкла
+  const WS=160,HSs=80;
+  const sg=new THREE.SphereGeometry(5,WS,HSs);
+  const su=sg.attributes.uv;
+  for(let i=0;i<su.count;i++){const ix=i%(WS+1);su.setX(i,1.25-ix/WS)}
+  const kt=tl.load('kabina.webp',()=>{G.ready.k=1;check()});kt.wrapS=THREE.RepeatWrapping;kt.anisotropy=4;
+  const cab=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({map:kt,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+  cab.renderOrder=1;scene.add(cab);
+  G={renderer,scene,cam,land,ready:{}};
+  function check(){if(G.ready.l&&G.ready.k)l3.style.background='transparent'}
+  return G;
+}
+function size(){
+  const w=innerWidth,h=innerHeight;G.renderer.setSize(w,h,false);
+  G.cam.aspect=w/h;G.cam.fov=2*Math.atan(Math.tan(L.hfov*D/2)/(w/h))/D;G.cam.updateProjectionMatrix();
+}
+// горещи точки в кабината
+const LHS=[];
+function lhs(yaw,pitch,label,kind,click){
+  const el=document.createElement('div');
+  if(kind==='disp'){el.className='disp';el.textContent=label}
+  else{el.className='hs'+(kind?' '+kind:'');const s=document.createElement('span');s.textContent=label;el.appendChild(s);el.addEventListener('click',click)}
+  hsLayer.appendChild(el);const o={el,yaw,pitch};LHS.push(o);return o;
+}
+const hsDisp=lhs(36.4,14,'П','disp');
+const hsExit=lhs(0,-2,'Излез','',()=>exitLift());
+lhs(36.4,-6,'Избери етаж','info',()=>lift.animate([{filter:'brightness(1.5)'},{filter:'none'}],{duration:600}));
+const tmp=new THREE.Vector3();
+function placeHS(){
+  const w=innerWidth,h=innerHeight;
+  for(const o of LHS){
+    const y=o.yaw*D,p=o.pitch*D;
+    tmp.set(Math.sin(y)*Math.cos(p),Math.sin(p),-Math.cos(y)*Math.cos(p));
+    const v=tmp.clone().applyMatrix4(G.cam.matrixWorldInverse);
+    if(v.z>-0.05){o.el.style.display='none';continue}
+    tmp.project(G.cam);
+    const x=(tmp.x+1)/2*w,yy=(1-tmp.y)/2*h;
+    o.el.style.display='';
+    o.el.style.transform=o.el.classList.contains('disp')?`translate(${x}px,${yy}px) translate(-50%,-50%)`:`translate(${x}px,${yy}px)`;
+  }
+}
+function frame(){
+  if(!L.on)return;
+  G.cam.rotation.y=-L.yaw*D;G.cam.rotation.x=L.pitch*D;
+  G.land.position.y=-L.h;
+  G.cam.updateMatrixWorld();
+  G.renderer.render(G.scene,G.cam);placeHS();
+  requestAnimationFrame(frame);
+}
+// управление
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:L.yaw,pitch:L.pitch};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;
+  const k=L.hfov/innerWidth;L.yaw=drag.yaw-(e.clientX-drag.x)*k;
+  L.pitch=Math.max(-55,Math.min(55,drag.pitch+(e.clientY-drag.y)*k))});
+cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();L.hfov=Math.max(50,Math.min(115,L.hfov+e.deltaY*0.05));size()},{passive:false});
+addEventListener('resize',()=>{if(L.on)size()});
+addEventListener('keydown',e=>{if(!L.on)return;if(e.key==='ArrowLeft')L.yaw-=5;if(e.key==='ArrowRight')L.yaw+=5;if(e.key==='ArrowUp')L.pitch=Math.min(55,L.pitch+5);if(e.key==='ArrowDown')L.pitch=Math.max(-55,L.pitch-5)});
+
+function setScreen(k,t){scrNum.textContent=k;scrTxt.textContent=t;hsDisp.el.textContent=k}
+function markHere(){for(const b of btns.querySelectorAll('button'))b.classList.toggle('here',L.floor&&b.dataset.k===L.floor.key)}
+window.__openLift=(k)=>openLift(k);function openLift(key){
+  const f=fByKey(key);init3();
+  L.floor=f;L.h=f.h;L.yaw=150;L.pitch=0;L.hfov=100;L.on=true;
+  l3.classList.add('on');size();setScreen(f.key,f.label);markHere();
+  hsExit.el.querySelector('span').textContent='Излез · '+f.label;
+  sync();requestAnimationFrame(frame);
+}
+function exitLift(){
+  if(L.riding)return;
+  const f=L.floor;L.on=false;l3.classList.remove('on');
+  if(viewer.getScene()===f.exit){viewer.setPitch(0,false);viewer.setYaw(f.exitYaw,false)}
+  else viewer.loadScene(f.exit,0,f.exitYaw);
+  sync();
+}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function ride(f){
+  if(!L.on||L.riding)return;
+  if(f===L.floor){say('Вече сте на '+(f.key==='П'?'рецепцията':f.label));return}
+  const i0=FLOORS.indexOf(L.floor),i1=FLOORS.indexOf(f),up=i1<i0;
+  L.riding=true;document.body.classList.add('riding');
+  setScreen(up?'▲':'▼','Вратите се затварят');
+  const h0=L.h,h1=f.h,dur=4500+2000*Math.abs(i1-i0),t0=performance.now()+1200;
+  const step=now=>{
+    const t=Math.min(1,Math.max(0,(now-t0)/dur)),e=ease(t);
+    L.h=h0+(h1-h0)*e;
+    if(now>=t0){
+      // кой етаж минаваме
+      const idx=Math.round(i0+(i1-i0)*e);
+      setScreen(FLOORS[idx].key,up?'Изкачване ▲':'Спускане ▼');
+    }
+    if(t<1)requestAnimationFrame(step);
+    else{L.floor=f;L.riding=false;document.body.classList.remove('riding');setScreen(f.key,f.label);markHere();
+      hsExit.el.querySelector('span').textContent='Излез · '+f.label;
+      say((f.key==='П'?'Рецепция':f.label)+' · вратите се отварят')}
+  };
+  requestAnimationFrame(step);
+}
+btns.innerHTML=FLOORS.map(f=>`<button data-k="${f.key}" ${f.ready?'':'disabled'}><i>${f.key}</i><span>${f.label}<br><small>${f.sub}</small></span></button>`).join('');
+btns.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)ride(fByKey(b.dataset.k))};
+
+const bar=document.getElementById('bar');
+bar.innerHTML=SCENES.map(s=>`<button data-id="${s.id}" ${s.ready?'':'disabled title="Предстои"'}>${s.name}${s.ready?'':' · скоро'}</button>`).join('');
+function sync(){
+  const c=L.on?'lift':viewer.getScene();
+  for(const b of bar.querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.id===c);
+  lift.classList.toggle('on',L.on);
+}
+bar.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||L.riding)return;
+  const id=b.dataset.id;
+  if(id==='lift'){if(!L.on)openLift('П');return}
+  if(L.on){L.on=false;l3.classList.remove('on')}
+  if(id!==viewer.getScene())viewer.loadScene(id);
+  sync()};
+
+// ---------- Вела: AI асистент ----------
+const PLACES={otvan:'пред хотела',recepcia:'рецепцията',lift:'панорамния асансьор',koridor:'коридора на етаж 2',staya:'стая 204 „Панорама“',restorant:'ресторант „Огнището“',spa:'СПА-то с вътрешния басейн',vanshen:'външния басейн'};
+const GREET='Здравейте, аз съм Вела, виртуалната рецепционистка. Важно е да знаете, че това е демонстрация: хотел „Тихия връх“ е измислен и е създаден от HRUM STUDIO, за да покаже как би работил такъв асистент за вашия хотел. Питайте ме за стаи, цени, СПА или ресторант, или ме помолете да ви покажа някое място.';
+const CHIPS=['Колко струва стая за уикенда?','Покажи ми СПА-то','Може ли с куче?','Кой е направил този тур?'];
+const logEl=document.getElementById('log'),chipsEl=document.getElementById('chips'),askF=document.getElementById('askF'),askI=document.getElementById('askI'),sendB=askF.querySelector('.send');
+let busy=false,greeted=false,aiOff=false;const hist=[];
+function addMsg(role,text){const d=document.createElement('div');d.className='m '+role;d.textContent=text;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight;return d}
+function greet(){if(greeted)return;greeted=true;addMsg('v',GREET);
+  chipsEl.innerHTML='';for(const c of CHIPS){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>ask(c);chipsEl.appendChild(b)}}
+function goPlace(id){
+  if(!PLACES[id])return 'Няма такова място';
+  if(id==='lift'){if(!L.on)openLift('П');return 'Показан е асансьорът'}
+  if(L.on){L.on=false;l3.classList.remove('on')}
+  if(viewer.getScene()!==id)viewer.loadScene(id);
+  sync();return 'Показано: '+PLACES[id];
+}
+function fallback(q){
+  const t=q.toLowerCase();
+  const R=[
+    [/куче|котк|домашн|любим|pet|dog/,'Може с куче до 10 кг в стаите „Гора“, за 15 € на нощ, с предварителна заявка. В ресторанта и СПА-то домашни любимци не се допускат.'],
+    [/спа|басейн|сауна|масаж|spa|pool/,'СПА „Извор“ работи от 08:00 до 21:00 и е включено в нощувката: вътрешен басейн 32 °C, външен 36 °C целогодишно, сауни и парна баня. Показвам ви го.',()=>goPlace('spa')],
+    [/ресторант|храна|закуск|обяд|вечер|food/,'Ресторант „Огнището“: закуска 07:30–10:30 (включена), обяд 12:30–15:00, вечеря 18:30–22:00. Показвам ви го.',()=>goPlace('restorant')],
+    [/цен|струва|колко|price|cost/,'Двустайна „Гора“ е от 92 € (делник) до 118 € (уикенд) на нощ за стаята, със закуска и СПА. „Панорама“ е от 108 до 138 €, а пакетът „Родопски уикенд“ е от 360 € за двама.'],
+    [/паркинг|кола|parking/,'Паркингът е безплатен, за 70 коли, с 2 зарядни станции за електромобили.'],
+    [/настан|напуск|check/,'Настаняването е от 14:00, а напускането до 12:00. Безплатно анулиране до 7 дни преди пристигане.'],
+    [/кой|направ|демо|истинск|резерв|hrum/,'Това е демонстрация: хотел „Тихия връх“ е измислен. Турът и асистентът са създадени от HRUM STUDIO (hrumstudio.online) и могат да се изработят и за вашия хотел.']
+  ];
+  for(const [re,a,act] of R)if(re.test(t)){addMsg('v',a);if(act)act();return}
+  addMsg('v','В този изглед работя в съкратен режим без AI, затова разбирам само основни въпроси: цени, СПА, ресторант, паркинг, домашни любимци. В пълната версия отговарям на всичко за хотела.');
+}
+async function ask(q){
+  q=(q||'').trim();if(!q||busy)return;
+  greet();addMsg('u',q);askI.value='';
+  if(aiOff){fallback(q);return}
+  busy=true;sendB.disabled=true;
+  hist.push({role:'user',content:q});
+  const el=addMsg('v','…');
+  try{
+    const res=await fetch('/api/vela',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})});
+    if(res.status===429){hist.pop();el.textContent='Получих много въпроси наведнъж. Опитайте отново след минута.';return}
+    if(!res.ok)throw new Error('http '+res.status);
+    const data=await res.json();
+    el.textContent=data.text||'Извинете, не успях да отговоря.';
+    hist.push({role:'assistant',content:el.textContent});
+    if(data.place)goPlace(data.place);
+  }catch(e){
+    hist.pop();el.remove();aiOff=true;fallback(q);
+  }finally{busy=false;sendB.disabled=false;logEl.scrollTop=logEl.scrollHeight}
+}
+askF.addEventListener('submit',e=>{e.preventDefault();ask(askI.value)});
+window.__tour=viewer;
+
+viewer.on('load',sync);
+sync();
+}
+</script>
+</body>
+</html>

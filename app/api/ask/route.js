@@ -5,6 +5,7 @@
 // Базата знания е в ./knowledge.js.
 
 import { KNOWLEDGE } from './knowledge';
+import { sendTelegram } from '../../lib/telegram';
 
 const MODEL = 'claude-sonnet-5-5';
 
@@ -99,9 +100,6 @@ function extractLead(text) {
 }
 
 async function sendToTelegram(lead, messages, reply) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-
   const context = [...messages, { role: 'assistant', content: reply }]
     .slice(-6)
     .map((m) => `${m.role === 'user' ? 'Visitor' : 'Ask HRUM'}: ${m.content}`)
@@ -118,28 +116,9 @@ async function sendToTelegram(lead, messages, reply) {
     '',
     'Last messages:',
     context,
-  ]
-    .join('\n')
-    .slice(0, 4000); // Telegram позволява до 4096 знака
+  ].join('\n');
 
-  if (!token || !chatId) {
-    console.warn('Ask HRUM: Telegram keys missing, lead not sent:\n' + body);
-    return false;
-  }
-
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text: body, disable_web_page_preview: true }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (r.ok) return true;
-    console.error('Ask HRUM: Telegram error', r.status, await r.text(), '\n' + body);
-  } catch (e) {
-    console.error('Ask HRUM: Telegram request failed', e, '\n' + body);
-  }
-  return false;
+  return sendTelegram(body, 'Ask HRUM');
 }
 
 // Изречение за резервен контакт, ако запитването не е стигнало до Telegram

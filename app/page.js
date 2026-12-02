@@ -2,6 +2,7 @@ import Image from "next/image";
 import CaseCarousel from "./components/CaseCarousel";
 import ScrollReveal from "./components/ScrollReveal";
 import HeroIntro from "./components/HeroIntro";
+import ContactModal from "./components/ContactModal";
 
 const work = [
   {
@@ -468,12 +469,7 @@ product.
 
             <h2>Let&apos;s build it.</h2>
 
-            <a
-              className="contact-link"
-              href="mailto:hello@hrumstudio.online"
-            >
-              hello@hrumstudio.online
-            </a>
+            <ContactModal />
           </div>
         </div>
       </section>

@@ -105,6 +105,12 @@
   --chat-h: 560px;
   --z-chat: 150; /* над nav (100), под hero интрото (9999) */
 
+  /* Contact modal */
+  --modal-w: 520px;
+  --z-modal: 200; /* над чата (150), под hero интрото (9999) */
+  --overlay: rgba(23, 25, 27, 0.88); /* charcoal, затъмнява страницата зад прозореца */
+  --opacity-disabled: 0.3; /* неактивни бутони (като стрелките на карусела) */
+
   /* Borders */
   --border-width: 1px;
   --border-width-accent: 2px;
@@ -1764,7 +1770,8 @@ footer {
 
 .ask {
   position: fixed;
-  right: var(--space-7);
+  /* --scrollbar-comp: ширината на скрития скролбар, докато е отворен прозорецът за контакт */
+  right: calc(var(--space-7) + var(--scrollbar-comp, 0px));
   bottom: var(--space-7);
   z-index: var(--z-chat);
 
@@ -1851,8 +1858,8 @@ footer {
 }
 
 .ask-close {
-  width: 40px;
-  height: 40px;
+  width: var(--space-10);
+  height: var(--space-10);
 
   border: var(--border);
   background: transparent;
@@ -1981,7 +1988,7 @@ footer {
 }
 
 .ask-send:disabled {
-  opacity: 0.3;
+  opacity: var(--opacity-disabled);
   cursor: default;
 }
 
@@ -2014,7 +2021,7 @@ footer {
 /* Мобилно: панелът е почти на цял екран */
 @media (max-width: 700px) {
   .ask {
-    right: var(--space-5);
+    right: calc(var(--space-5) + var(--scrollbar-comp, 0px));
     bottom: var(--space-5);
   }
 
@@ -2027,5 +2034,295 @@ footer {
     width: 100%;
     height: auto;
     min-height: 0;
+  }
+}
+
+
+/* =========================================================
+   CONTACT MODAL (app/components/ContactModal.js)
+========================================================= */
+
+.cm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--space-7);
+
+  background: var(--overlay);
+}
+
+.cm-dialog {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: var(--modal-w);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  border: var(--border);
+  background: var(--charcoal);
+}
+
+.cm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+
+  padding: var(--space-7) var(--space-7) var(--space-6);
+
+  border-bottom: var(--border);
+}
+
+.cm-eyebrow {
+  margin-bottom: var(--space-3);
+
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps-lg);
+  text-transform: uppercase;
+
+  color: var(--gray-dim);
+}
+
+.cm-title {
+  font-family: var(--font-grotesk), sans-serif;
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-title);
+
+  color: var(--off-white);
+}
+
+.cm-close {
+  flex-shrink: 0;
+
+  width: var(--space-10);
+  height: var(--space-10);
+
+  border: var(--border);
+  background: transparent;
+
+  font-size: var(--text-md);
+  color: var(--off-white);
+  cursor: pointer;
+
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.cm-close:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.cm-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+
+  padding: var(--space-7);
+}
+
+.cm-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cm-label {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+
+  color: var(--gray-dim);
+}
+
+.cm-input {
+  width: 100%;
+  min-height: var(--control-h);
+
+  padding: var(--space-3) var(--space-4);
+
+  border: var(--border);
+  background: transparent;
+
+  font-family: var(--font-plex-sans), sans-serif;
+  font-size: var(--text-md); /* 16px: без автоматичен zoom в iOS */
+  line-height: var(--leading-normal);
+  color: var(--off-white);
+
+  transition: border-color var(--duration-fast) var(--ease);
+}
+
+.cm-input:hover {
+  border-color: var(--gray-dim);
+}
+
+.cm-textarea {
+  resize: vertical;
+}
+
+/* Honeypot: извън екрана, недостъпно за хора */
+.cm-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cm-submit,
+.cm-done {
+  width: 100%;
+  cursor: pointer;
+}
+
+.cm-done {
+  background: transparent; /* <button> иначе взима фона на браузъра */
+}
+
+.cm-submit:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+.cm-note {
+  margin-top: calc(var(--space-6) * -1 + var(--space-3));
+
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-caps-sm);
+  line-height: var(--leading-normal);
+
+  color: var(--gray-dim);
+}
+
+.cm-alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+
+  padding-top: var(--space-5);
+
+  border-top: var(--border);
+
+  font-size: var(--text-ui);
+  color: var(--gray);
+}
+
+.cm-alt a,
+.cm-status a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.cm-copy {
+  min-height: var(--space-9);
+  padding: 0 var(--space-4);
+
+  border: var(--border);
+  background: transparent;
+
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+
+  color: var(--gray);
+  cursor: pointer;
+
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.cm-copy:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+/* Състояния: успех (mint = готово) и грешка */
+.cm-status {
+  padding: var(--space-4) 0 var(--space-4) var(--space-5);
+
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+}
+
+.cm-status:focus {
+  outline: none;
+}
+
+.cm-status-ok {
+  border-left: var(--border-accent);
+  font-size: var(--text-lede);
+  line-height: var(--leading-relaxed);
+  color: var(--off-white);
+}
+
+.cm-status-error {
+  border-left: var(--border-width-accent) solid var(--gray-dim);
+  color: var(--gray);
+}
+
+/* Видим фокус от клавиатурата */
+.cm-close:focus-visible,
+.cm-copy:focus-visible,
+.cm-submit:focus-visible,
+.cm-done:focus-visible,
+.cm-alt a:focus-visible,
+.cm-status a:focus-visible,
+.contact-link:focus-visible {
+  outline: var(--border-accent);
+  outline-offset: var(--border-width-accent);
+}
+
+.cm-input:focus-visible {
+  outline: var(--border-accent);
+  outline-offset: calc(var(--border-width-accent) * -1);
+}
+
+/* Мобилно: на цял екран, като панела на Ask HRUM */
+@media (max-width: 700px) {
+  .cm-overlay {
+    padding: var(--space-3);
+    align-items: stretch;
+  }
+
+  .cm-dialog {
+    max-width: none;
+  }
+
+  .cm-head,
+  .cm-body {
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+
+  .cm-title {
+    font-size: var(--text-title-sm);
   }
 }

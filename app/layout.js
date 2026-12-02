@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import AskHrum from "./components/AskHrum";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -10,7 +11,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600"],
   variable: "--font-plex-sans",
   display: "swap",
@@ -90,6 +91,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <Analytics />
+        <AskHrum />
       </body>
     </html>
   );

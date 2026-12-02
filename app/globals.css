@@ -100,6 +100,11 @@
   --control-h-sm: 42px;
   --control-h-lg: 62px;
 
+  /* Ask HRUM chat */
+  --chat-w: 380px;
+  --chat-h: 560px;
+  --z-chat: 150; /* над nav (100), под hero интрото (9999) */
+
   /* Borders */
   --border-width: 1px;
   --border-width-accent: 2px;
@@ -1750,5 +1755,277 @@ footer {
 
   .carousel-slide {
     width: 100%;
+  }
+}
+
+/* =========================================================
+   ASK HRUM CHAT (app/components/AskHrum.js)
+========================================================= */
+
+.ask {
+  position: fixed;
+  right: var(--space-7);
+  bottom: var(--space-7);
+  z-index: var(--z-chat);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.ask .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Бутон: outlined mint, като nav CTA, върху плътен charcoal */
+.ask-toggle {
+  min-height: var(--control-h-sm);
+  padding: 0 18px;
+
+  border: var(--border-mint);
+  background: var(--charcoal);
+
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+
+  color: var(--mint);
+  cursor: pointer;
+
+  transition:
+    background var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.ask-toggle:hover {
+  background: var(--mint);
+  color: var(--charcoal);
+}
+
+/* Панел */
+.ask-panel {
+  display: flex;
+  flex-direction: column;
+
+  width: var(--chat-w);
+  height: min(var(--chat-h), calc(100dvh - var(--space-16)));
+
+  border: var(--border);
+  background: var(--charcoal);
+}
+
+.ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+
+  border-bottom: var(--border);
+}
+
+.ask-title {
+  font-family: var(--font-grotesk), sans-serif;
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: var(--tracking-title);
+}
+
+.ask-sub {
+  margin-top: var(--space-1);
+
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+
+  color: var(--gray-dim);
+}
+
+.ask-close {
+  width: 40px;
+  height: 40px;
+
+  border: var(--border);
+  background: transparent;
+
+  font-size: var(--text-md);
+  color: var(--off-white);
+  cursor: pointer;
+
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.ask-close:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+/* Съобщения */
+.ask-log {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  padding: var(--space-5);
+}
+
+.ask-msg {
+  max-width: 88%;
+
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ask-msg-assistant {
+  align-self: flex-start;
+  color: var(--gray);
+}
+
+.ask-msg-user {
+  align-self: flex-end;
+
+  padding: var(--space-3) var(--space-4);
+
+  background: var(--charcoal-2);
+  border: var(--border);
+
+  color: var(--off-white);
+}
+
+/* Служебни редове: потвърждение (mint = готово) и грешка */
+.ask-msg-notice,
+.ask-msg-error {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-mono);
+}
+
+.ask-msg-notice {
+  padding-left: var(--space-4);
+  border-left: var(--border-accent);
+  color: var(--mint);
+}
+
+.ask-msg-error {
+  color: var(--gray-dim);
+}
+
+.ask-typing {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-mono);
+  color: var(--gray-dim);
+}
+
+/* Поле и бутон Send */
+.ask-form {
+  display: flex;
+
+  border-top: var(--border);
+}
+
+.ask-input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--control-h);
+
+  padding: 0 var(--space-5);
+
+  border: none;
+  background: transparent;
+
+  font-family: var(--font-plex-sans), sans-serif;
+  font-size: var(--text-md); /* 16px: без автоматичен zoom в iOS */
+  color: var(--off-white);
+}
+
+.ask-input::placeholder {
+  color: var(--gray-dim);
+}
+
+.ask-send {
+  min-height: var(--control-h);
+  padding: 0 var(--space-6);
+
+  border: none;
+  background: var(--mint);
+
+  font-family: var(--font-plex-sans), sans-serif;
+  font-size: var(--text-ui);
+  font-weight: 500;
+  color: var(--charcoal);
+  cursor: pointer;
+
+  transition: background var(--duration-fast) var(--ease);
+}
+
+.ask-send:hover:not(:disabled) {
+  background: var(--off-white);
+}
+
+.ask-send:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.ask-note {
+  padding: var(--space-3) var(--space-5);
+
+  border-top: var(--border);
+
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-caps-sm);
+  line-height: var(--leading-normal);
+
+  color: var(--gray-dim);
+}
+
+/* Видим фокус от клавиатурата */
+.ask-toggle:focus-visible,
+.ask-close:focus-visible,
+.ask-send:focus-visible {
+  outline: var(--border-accent);
+  outline-offset: var(--border-width-accent);
+}
+
+.ask-input:focus-visible {
+  outline: var(--border-accent);
+  outline-offset: calc(var(--border-width-accent) * -1);
+}
+
+/* Мобилно: панелът е почти на цял екран */
+@media (max-width: 700px) {
+  .ask {
+    right: var(--space-5);
+    bottom: var(--space-5);
+  }
+
+  .ask:has(.ask-panel) {
+    inset: var(--space-3);
+  }
+
+  .ask-panel {
+    flex: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
   }
 }

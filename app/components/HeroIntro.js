@@ -156,6 +156,8 @@ export default function HeroIntro() {
       finished = true;
       if (tl) tl.pause();
       overlay.style.display = "none";
+      // Интрото е гледано/пропуснато: CSS го държи скрито и при връщане към / без презареждане
+      document.documentElement.classList.add("intro-skip");
       removeListeners();
     }
 
@@ -166,6 +168,8 @@ export default function HeroIntro() {
       force = new URLSearchParams(window.location.search).has("intro");
       seen = sessionStorage.getItem(STORAGE_KEY) === "1";
     } catch {}
+    // ?intro пуска интрото винаги — и при навигация без презареждане, когато класът вече е сложен
+    if (force) document.documentElement.classList.remove("intro-skip");
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;

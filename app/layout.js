@@ -82,12 +82,23 @@ export const metadata = {
   },
 };
 
+// Скрива черния екран на интрото ОЩЕ ПРЕДИ страницата да се покаже,
+// ако интрото вече е гледано в този таб или е включено намалено движение:
+// слага клас intro-skip на <html> (CSS: html.intro-skip #hero-intro).
+// (?intro в адреса пуска интрото винаги — за тестове)
+const introSkipScript = `(function(){try{var f=new URLSearchParams(location.search).has('intro');var s=sessionStorage.getItem('hrum-intro-seen')==='1';var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!f&&(s||r))document.documentElement.classList.add('intro-skip');}catch(e){}})();`;
+
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introSkipScript }} />
+      </head>
       <body>
         {children}
         <Analytics />

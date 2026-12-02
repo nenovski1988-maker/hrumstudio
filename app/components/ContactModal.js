@@ -6,7 +6,7 @@
 // работи като обикновен имейл линк. Само обикновеният ляв клик отваря формата.
 // Изпраща към app/api/contact/route.js.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 const EMAIL = "hello@hrumstudio.online";
@@ -22,7 +22,18 @@ const DEFAULT_ERROR = "Your message couldn't be sent.";
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled])';
 
-export default function ContactModal() {
+// Props (по подразбиране = поведението на началната страница):
+//   label     — текстът на линка
+//   className — класът на линка
+//   source    — откъде е съобщението (позволените стойности са в app/api/contact/route.js)
+//   title     — заглавието на прозореца
+export default function ContactModal({
+  label = EMAIL,
+  className = "contact-link",
+  source = "homepage",
+  title = "Send a message.",
+}) {
+  const titleId = useId();
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [error, setError] = useState("");
@@ -123,6 +134,7 @@ export default function ContactModal() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           ...form,
+          source,
           t: Math.round(performance.now() - openedAt.current),
         }),
       });
@@ -168,13 +180,13 @@ export default function ContactModal() {
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="cm-title"
+        aria-labelledby={titleId}
       >
         <div className="cm-head">
           <div>
             <p className="cm-eyebrow">Contact</p>
-            <h2 className="cm-title" id="cm-title">
-              Send a message.
+            <h2 className="cm-title" id={titleId}>
+              {title}
             </h2>
           </div>
           <button type="button" className="cm-close" aria-label="Close" onClick={close}>
@@ -280,12 +292,12 @@ export default function ContactModal() {
     <>
       <a
         ref={linkRef}
-        className="contact-link"
+        className={className}
         href={`mailto:${EMAIL}`}
         onClick={onLinkClick}
         aria-haspopup="dialog"
       >
-        {EMAIL}
+        {label}
       </a>
       {open && createPortal(dialog, document.body)}
     </>

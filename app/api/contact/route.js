@@ -22,6 +22,12 @@ function limited(ip) {
   return arr.length > PER_HOUR;
 }
 
+// Позволени източници (ContactModal source → текст в известието)
+const SOURCES = {
+  homepage: 'Homepage',
+  'inbox-radar': 'Inbox Radar page',
+};
+
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
 // ---------------------------------------------------------------------------
@@ -61,8 +67,11 @@ export async function POST(req) {
     return Response.json({ ok: false, error: 'bad_name' }, { status: 400 });
   }
 
+  const source = Object.hasOwn(SOURCES, body?.source) ? SOURCES[body.source] : 'unknown';
+
   const text = [
     'New message from contact form (hrumstudio.online)',
+    `Source: ${source}`,
     '',
     `Name: ${name || '-'}`,
     `Email: ${email}`,

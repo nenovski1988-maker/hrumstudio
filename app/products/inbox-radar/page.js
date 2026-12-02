@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ContactModal from "../../components/ContactModal";
 
 export const metadata = {
   title: "Inbox Radar — AI Email Assistant Setup",
@@ -255,13 +256,18 @@ export default function InboxRadarPage() {
           <h2>Start your mornings with a short list.</h2>
 
           <div className="product-cta-actions">
-            <Link href="/#contact" className="btn btn-primary">
-              Book a setup →
-            </Link>
+            <ContactModal
+              label="Book a setup →"
+              className="btn btn-primary"
+              source="inbox-radar"
+              title="Book an Inbox Radar setup."
+            />
 
-            <a href="mailto:hello@hrumstudio.online" className="btn btn-secondary">
-              hello@hrumstudio.online
-            </a>
+            <ContactModal
+              className="btn btn-secondary"
+              source="inbox-radar"
+              title="Book an Inbox Radar setup."
+            />
           </div>
         </section>
       </div>

@@ -44,7 +44,7 @@ export const metadata = {
     "digital products",
     "SaaS development",
     "Bulgaria",
-    "Gabrovo",
+    "Sofia",
   ],
 
   authors: [{ name: "HRUM STUDIO" }],

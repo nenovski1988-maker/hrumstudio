@@ -123,7 +123,7 @@ const structuredData = {
       sameAs: ["https://github.com/nenovski1988-maker"],
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Gabrovo",
+        addressLocality: "Sofia",
         addressCountry: "BG",
       },
     },

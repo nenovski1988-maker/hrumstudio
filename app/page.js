@@ -171,7 +171,7 @@ export default function Home() {
           <div className="nav-links">
             <a href="#work">WORK</a>
             <a href="#products">PRODUCTS</a>
-            <a href="#tours">TOURS</a>
+            <Link href="/tours">TOURS</Link>
             <a href="#help">FIX &amp; IMPROVE</a>
             <a href="#about">ABOUT</a>
           </div>
@@ -303,11 +303,11 @@ product.
             <p>Run a hotel, spa or venue? I can build one for yours.</p>
 
             <div className="capabilities-cta-actions">
-              <Link className="btn btn-secondary" href="/tours">
+              <Link className="btn btn-primary" href="/tours">
                 Virtual tours for hotels →
               </Link>
 
-              <a className="btn btn-primary" href="#contact">
+              <a className="btn btn-secondary" href="#contact">
                 Start a project
               </a>
             </div>
@@ -485,6 +485,8 @@ product.
           <span>HRUM STUDIO</span>
 
           <span>Software · Websites · Digital Products</span>
+
+          <Link href="/tours">Virtual tours</Link>
 
           <span>hrumstudio.online</span>
         </div>

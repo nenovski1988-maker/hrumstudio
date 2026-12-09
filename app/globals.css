@@ -1122,6 +1122,14 @@ footer {
   color: var(--gray-dim);
 }
 
+.footer-inner a {
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.footer-inner a:hover {
+  color: var(--off-white);
+}
+
 
 /* =========================================================
    TABLET

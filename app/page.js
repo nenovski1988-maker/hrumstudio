@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import CaseCarousel from "./components/CaseCarousel";
 import ScrollReveal from "./components/ScrollReveal";
 import HeroIntro from "./components/HeroIntro";
@@ -301,9 +302,15 @@ product.
           <div className="capabilities-cta">
             <p>Run a hotel, spa or venue? I can build one for yours.</p>
 
-            <a className="btn btn-primary" href="#contact">
-              Start a project
-            </a>
+            <div className="capabilities-cta-actions">
+              <Link className="btn btn-secondary" href="/tours">
+                Virtual tours for hotels →
+              </Link>
+
+              <a className="btn btn-primary" href="#contact">
+                Start a project
+              </a>
+            </div>
           </div>
         </div>
       </section>

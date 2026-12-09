@@ -12,6 +12,8 @@ const GROUPS = [
   { selector: ".carousel-controls" },
   { selector: ".carousel-track", children: ".carousel-slide", noScale: true },
   { selector: ".product-features", children: ".product-feature" },
+  { selector: ".faq-list", children: ".faq-item" },
+  { selector: ".tour-demo" },
   { selector: ".capabilities-cta" },
   { selector: ".ai-note-portrait" },
   { selector: ".ai-note-content" },

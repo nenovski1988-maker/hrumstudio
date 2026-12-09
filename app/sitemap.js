@@ -36,5 +36,29 @@ export default function sitemap() {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: "https://www.hrumstudio.online/tours",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: "https://www.hrumstudio.online/tours",
+          bg: "https://www.hrumstudio.online/bg/tours",
+        },
+      },
+    },
+    {
+      url: "https://www.hrumstudio.online/bg/tours",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: "https://www.hrumstudio.online/tours",
+          bg: "https://www.hrumstudio.online/bg/tours",
+        },
+      },
+    },
   ];
 }

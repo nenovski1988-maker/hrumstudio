@@ -26,6 +26,7 @@ function limited(ip) {
 const SOURCES = {
   homepage: 'Homepage',
   'inbox-radar': 'Inbox Radar page',
+  tours: 'Tours page',
 };
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');

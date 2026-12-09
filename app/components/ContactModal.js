@@ -11,13 +11,59 @@ import { createPortal } from "react-dom";
 
 const EMAIL = "hello@hrumstudio.online";
 
-const ERRORS = {
-  bad_email: "Please check your email address.",
-  bad_message: "Your message should be between 10 and 2000 characters.",
-  bad_name: "Your name should be under 100 characters.",
-  rate_limited: "Too many messages from your connection. Please write to us by email instead.",
+// Текстове на формата по език (lang проп). Telegram известията остават на английски.
+const TEXT = {
+  en: {
+    errors: {
+      bad_email: "Please check your email address.",
+      bad_message: "Your message should be between 10 and 2000 characters.",
+      bad_name: "Your name should be under 100 characters.",
+      rate_limited: "Too many messages from your connection. Please write to us by email instead.",
+    },
+    defaultError: "Your message couldn't be sent.",
+    connection: "Connection problem.",
+    writeDirectly: "You can write directly to",
+    eyebrow: "Contact",
+    close: "Close",
+    success: "Thanks — your message was sent. You'll get a reply by email.",
+    name: "Name (optional)",
+    email: "Email",
+    message: "Message",
+    sending: "Sending…",
+    send: "Send message",
+    note: "Your details are used only to reply to your message.",
+    preferEmail: "Prefer email? Write to",
+    copy: "Copy",
+    copied: "Copied",
+    copyFailed: "Copy failed",
+    title: "Send a message.",
+  },
+  bg: {
+    errors: {
+      bad_email: "Моля, проверете имейл адреса си.",
+      bad_message: "Съобщението трябва да е между 10 и 2000 знака.",
+      bad_name: "Името трябва да е под 100 знака.",
+      rate_limited: "Твърде много съобщения от вашата връзка. Моля, пишете ни по имейл.",
+    },
+    defaultError: "Съобщението не можа да бъде изпратено.",
+    connection: "Проблем с връзката.",
+    writeDirectly: "Можете да пишете директно на",
+    eyebrow: "Контакт",
+    close: "Затвори",
+    success: "Благодарим — съобщението е изпратено. Ще получите отговор по имейл.",
+    name: "Име (по желание)",
+    email: "Имейл",
+    message: "Съобщение",
+    sending: "Изпращане…",
+    send: "Изпрати",
+    note: "Данните ви се използват само за отговор на съобщението.",
+    preferEmail: "Предпочитате имейл? Пишете на",
+    copy: "Копирай",
+    copied: "Копирано",
+    copyFailed: "Неуспешно копиране",
+    title: "Изпратете съобщение.",
+  },
 };
-const DEFAULT_ERROR = "Your message couldn't be sent.";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled])';
@@ -27,12 +73,16 @@ const FOCUSABLE =
 //   className — класът на линка
 //   source    — откъде е съобщението (позволените стойности са в app/api/contact/route.js)
 //   title     — заглавието на прозореца
+//   lang      — "en" или "bg": езикът на текстовете във формата
 export default function ContactModal({
   label = EMAIL,
   className = "contact-link",
   source = "homepage",
-  title = "Send a message.",
+  title,
+  lang = "en",
 }) {
+  const t = TEXT[lang] || TEXT.en;
+  const heading = title ?? t.title;
   const titleId = useId();
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
@@ -142,11 +192,11 @@ export default function ContactModal({
       if (data.ok) {
         setStatus("success");
       } else {
-        setError(ERRORS[data.error] || DEFAULT_ERROR);
+        setError(t.errors[data.error] || t.defaultError);
         setStatus("error");
       }
     } catch {
-      setError("Connection problem. " + DEFAULT_ERROR);
+      setError(`${t.connection} ${t.defaultError}`);
       setStatus("error");
     }
   }
@@ -154,18 +204,18 @@ export default function ContactModal({
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setCopied("Copied");
+      setCopied(t.copied);
     } catch {
-      setCopied("Copy failed");
+      setCopied(t.copyFailed);
     }
     setTimeout(() => setCopied(""), 2000);
   }
 
   const emailLine = (
     <p className="cm-alt">
-      Prefer email? Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      {t.preferEmail} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       <button type="button" className="cm-copy" onClick={copyEmail}>
-        {copied || "Copy"}
+        {copied || t.copy}
       </button>
       <span className="cm-sr" aria-live="polite">
         {copied ? `${copied}: ${EMAIL}` : ""}
@@ -174,7 +224,7 @@ export default function ContactModal({
   );
 
   const dialog = (
-    <div className="cm-overlay">
+    <div className="cm-overlay" lang={lang}>
       <div
         className="cm-dialog"
         ref={dialogRef}
@@ -184,12 +234,12 @@ export default function ContactModal({
       >
         <div className="cm-head">
           <div>
-            <p className="cm-eyebrow">Contact</p>
+            <p className="cm-eyebrow">{t.eyebrow}</p>
             <h2 className="cm-title" id={titleId}>
-              {title}
+              {heading}
             </h2>
           </div>
-          <button type="button" className="cm-close" aria-label="Close" onClick={close}>
+          <button type="button" className="cm-close" aria-label={t.close} onClick={close}>
             ×
           </button>
         </div>
@@ -197,16 +247,16 @@ export default function ContactModal({
         {status === "success" ? (
           <div className="cm-body">
             <p className="cm-status cm-status-ok" tabIndex={-1} role="status">
-              Thanks — your message was sent. You&apos;ll get a reply by email.
+              {t.success}
             </p>
             <button type="button" className="btn btn-secondary cm-done" onClick={close}>
-              Close
+              {t.close}
             </button>
           </div>
         ) : (
           <form className="cm-body" onSubmit={submit}>
             <label className="cm-field">
-              <span className="cm-label">Name (optional)</span>
+              <span className="cm-label">{t.name}</span>
               <input
                 ref={firstRef}
                 className="cm-input"
@@ -220,7 +270,7 @@ export default function ContactModal({
             </label>
 
             <label className="cm-field">
-              <span className="cm-label">Email</span>
+              <span className="cm-label">{t.email}</span>
               <input
                 className="cm-input"
                 type="email"
@@ -234,7 +284,7 @@ export default function ContactModal({
             </label>
 
             <label className="cm-field">
-              <span className="cm-label">Message</span>
+              <span className="cm-label">{t.message}</span>
               <textarea
                 className="cm-input cm-textarea"
                 name="message"
@@ -264,7 +314,7 @@ export default function ContactModal({
 
             {status === "error" && (
               <p className="cm-status cm-status-error" tabIndex={-1} role="alert">
-                {error} You can write directly to{" "}
+                {error} {t.writeDirectly}{" "}
                 <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
               </p>
             )}
@@ -274,11 +324,11 @@ export default function ContactModal({
               className="btn btn-primary cm-submit"
               disabled={status === "sending"}
             >
-              {status === "sending" ? "Sending…" : "Send message"}
+              {status === "sending" ? t.sending : t.send}
             </button>
 
             <p className="cm-note">
-              Your details are used only to reply to your message.
+              {t.note}
             </p>
 
             {emailLine}

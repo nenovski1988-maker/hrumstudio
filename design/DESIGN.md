@@ -202,7 +202,7 @@ One-off values that appear in the CSS but are not tokens: `rgba(23, 25, 27, 0.94
 **Body Font:** IBM Plex Sans (with sans-serif), loaded weights 400/500/600, variable `--font-plex-sans`
 **Label/Mono Font:** IBM Plex Mono (with monospace), loaded weights 400/500, variable `--font-plex-mono`
 
-All three load through `next/font/google` with `display: swap` and the Latin subset only. Cyrillic text (e.g. the Bulgarian name in the alt text and structured data) has no matching subset loaded.
+All three load through `next/font/google` with `display: swap`. IBM Plex Sans and IBM Plex Mono load the Latin and Cyrillic subsets. Space Grotesk loads Latin only because Google Fonts has no Cyrillic for it.
 
 **Character:** A tight, slightly quirky grotesk shouting short claims, paired with IBM's engineering-flavored sans and mono for the facts underneath. The pairing says "built by an engineer who cares how it looks."
 
@@ -221,6 +221,8 @@ All three load through `next/font/google` with `display: swap` and the Latin sub
 
 ### Named Rules
 **The Mono-for-Metadata Rule.** Anything that is a label, index, tag, status, count, date, caption or footer line is set in IBM Plex Mono. Sentences are never mono except the email address in the contact link.
+
+**The Bulgarian-Headings Rule.** Bulgarian content sits inside an element with `lang="bg"` (e.g. `<main lang="bg">` on `/bg/tours`; the contact modal sets it on its overlay). Under `:lang(bg)`, `h1`/`h2`/`h3` and `.cm-title` switch from Space Grotesk to IBM Plex Sans, which has Cyrillic. Size, weight and tracking stay as defined for each heading. `:lang(bg)` also sets `font-feature-settings: "locl" 0`, so Plex renders the common Cyrillic letterforms instead of the Bulgarian localized (cursive-like) shapes of в, д, г, т.
 
 **The Negative-Tracking Rule.** Every Space Grotesk heading is tracked tighter than normal (-0.025em at title size up to -0.06em at closing size). The bigger the type, the tighter the tracking.
 
@@ -306,6 +308,15 @@ Three label/value pairs, each with a 2px mint left border and 14px left padding:
 ### Product Page Shell
 A back link (Plex Mono 12px uppercase, Graphite Gray → Paper White on hover, 100px below), a hero (index + Display-size h1 + lede + tag list), then ruled `220px | 1fr` sections with a mono label in the left column. Screenshots are full-width images with a 1px Hairline border and an uppercase mono caption 12px below. The "narrow" variant caps screenshots at 360px for phone captures.
 
+### Tours Page Additions (`/tours`, `/bg/tours`)
+The tours pages use the Product Page Shell. Structure lives in `app/components/ToursPage.js`, copy in `app/components/toursContent.js`. They add:
+- **Top bar (`.product-topbar`):** flex row, back link on the left, language switch on the right, top-aligned. The back link keeps its own bottom margin.
+- **Language switch (`.lang-switch`):** Plex Mono 12px uppercase, 0.04em tracking, `EN | BG` with a Dim Gray `|` separator. The other language is a Graphite Gray link (→ Paper White on hover). The current language is a mint `span` with `aria-current="page"`: mint marks state here, per the Highlighter Rule. The links are plain `<a>` with `hrefLang`, since `/tours` and `/bg/tours` are separate indexable pages.
+- **Wide feature cell (`.product-feature-wide`):** spans both grid columns (`grid-column: 1 / -1`, no min-height). It is applied to the last cell when the count is odd, so the Hairline grid never leaves an empty hole.
+- **Demo visual (`.tour-demo-visual`):** a full-width linked image with a 1px Hairline border on Raised Charcoal, 32px above and below, followed by a primary button.
+- **FAQ list (`.faq-list` / `.faq-item`):** questions separated by 1px Hairline rules (top rule on the list, bottom rule on each item), 32px vertical padding (24px ≤700px). Question: `h3` in Title Small (22px/500, line-height 1.4, -0.025em). Answer: product-section body paragraph. All answers are always visible, with no accordion, so the content is indexable and matches the FAQPage JSON-LD.
+- **ScrollReveal:** `.faq-list` (staggering `.faq-item`) and `.tour-demo` are in `GROUPS`.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -337,6 +348,6 @@ Facts about the current code worth knowing before a redesign. They are recorded 
 - **Classes without CSS.** `product-cta-actions`, `product-screens-section`, `carousel` and `capabilities` are used in markup but have no rules of their own.
 - **Abstract fills mostly hidden.** The `fill-*` backgrounds apply only when a case has neither `image` nor `logo`. Right now only DOM-IQ (`fill-domiq`) shows one.
 - **Lazy portrait.** The about-section portrait (`/miro.png`) is a lazily loaded `next/image`, so a full-page screenshot taken without scrolling can show an empty bordered box there.
-- **Fonts load Latin only.** No Cyrillic subset is requested, although the site has Bulgarian content in metadata and alt text.
+- **No Cyrillic in Space Grotesk.** Plex Sans and Plex Mono load Cyrillic; Space Grotesk cannot. Bulgarian headings are handled by the Bulgarian-Headings Rule (see Typography).
 - **Text-glyph arrows.** Carousel arrows are the characters `←` / `→`, not icons.
 - **Global CSS only.** All styling lives in one global stylesheet with flat class names; no CSS Modules (apart from the unused boilerplate), Tailwind or CSS-in-JS.

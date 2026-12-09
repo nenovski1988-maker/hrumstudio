@@ -51,6 +51,8 @@ PRODUCTS (MIRO'S OWN SOFTWARE)
 VIRTUAL TOURS WITH AN AI CONCIERGE (FOR HOTELS, SPAS, VENUES)
 Demo: "Tihiya Vrah" at hrumstudio.online/demo/tihiya-vrah, status: concept demo. A virtual tour of a fictional Rhodope spa hotel (the hotel is invented, the experience is real): 360° views of the entrance, lobby/reception, a room, the restaurant and the spa, a panoramic glass elevator with a moving view, and Vela, an AI concierge that answers guest questions about the hotel and can show guests places in the tour.
 What this means for a real business: Miro can build a similar 360° tour with an AI assistant trained on that hotel's or venue's own information (rooms, prices, services, rules), so guests can explore and get answers before booking. Details and pricing are discussed per project.
+Service page: hrumstudio.online/tours (in Bulgarian: hrumstudio.online/bg/tours).
+Terms: available anywhere in Bulgaria. Drone views of the building and surroundings are optional and are filmed by a hired licensed drone operator (a partner), not by Miro himself. The AI concierge is a chat assistant; an avatar concierge is available on request for an extra charge. Price is by quote only, depending on the size of the hotel, how many spaces are shown and whether drone footage or an avatar is included.
 
 PRICING
 ${PRICE_RANGES}

@@ -1664,6 +1664,107 @@ footer {
   color: var(--gray);
   font-size: var(--text-md);
 }
+
+.capabilities-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* =========================================================
+   TOURS PAGE (/tours, /bg/tours)
+   Ползва product-page структурата; тук са само добавките.
+========================================================= */
+
+.product-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-7);
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-caps-xs);
+  text-transform: uppercase;
+  color: var(--gray-dim);
+}
+
+.lang-switch a {
+  color: var(--gray);
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.lang-switch a:hover {
+  color: var(--off-white);
+}
+
+.lang-switch [aria-current="page"] {
+  color: var(--mint);
+}
+
+.product-feature-wide {
+  grid-column: 1 / -1;
+  min-height: auto;
+}
+
+.tour-demo-visual {
+  display: block;
+  margin: var(--space-9) 0;
+  border: var(--border);
+  background: var(--charcoal-2);
+}
+
+.tour-demo-visual img {
+  width: 100%;
+  height: auto;
+}
+
+.faq-list {
+  border-top: var(--border);
+}
+
+.faq-item {
+  padding: var(--space-9) 0;
+  border-bottom: var(--border);
+}
+
+.product-section .faq-item h3 {
+  max-width: var(--measure-article);
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-title-sm);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-title);
+}
+
+.product-section .faq-item p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .faq-item {
+    padding: var(--space-7) 0;
+  }
+}
+
+/* Български текст: обичайните (руски) форми на кирилицата вместо българските
+   локални форми (locl), които IBM Plex рисува при lang="bg" */
+:lang(bg) {
+  font-feature-settings: "locl" 0;
+}
+
+/* Български текст: Space Grotesk няма кирилица — заглавията минават на IBM Plex Sans */
+:lang(bg) h1,
+:lang(bg) h2,
+:lang(bg) h3,
+:lang(bg) .cm-title {
+  font-family: var(--font-plex-sans), sans-serif;
+}
 /* =========================================================
    CAROUSEL
 ========================================================= */

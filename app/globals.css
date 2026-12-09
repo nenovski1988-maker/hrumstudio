@@ -1103,6 +1103,10 @@ footer {
   border-top: var(--border);
 
   padding: 26px 0;
+
+  /* Място за фиксирания бутон Ask HRUM (.ask): височината му + отстъпа от ръба,
+     и още толкова над него, за да не се допира до текста */
+  padding-bottom: calc(var(--control-h-sm) + 2 * var(--space-7));
 }
 
 .footer-inner {
@@ -1393,6 +1397,11 @@ footer {
 
 
   /* FOOTER */
+
+  footer {
+    /* Ask HRUM е на var(--space-5) от ръба на мобилно */
+    padding-bottom: calc(var(--control-h-sm) + 2 * var(--space-5));
+  }
 
   .footer-inner {
     flex-direction: column;

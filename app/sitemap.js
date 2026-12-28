@@ -84,5 +84,29 @@ export default function sitemap() {
         },
       },
     },
+    {
+      url: "https://www.hrumstudio.online/privacy",
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.3,
+      alternates: {
+        languages: {
+          en: "https://www.hrumstudio.online/privacy",
+          bg: "https://www.hrumstudio.online/bg/privacy",
+        },
+      },
+    },
+    {
+      url: "https://www.hrumstudio.online/bg/privacy",
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.3,
+      alternates: {
+        languages: {
+          en: "https://www.hrumstudio.online/privacy",
+          bg: "https://www.hrumstudio.online/bg/privacy",
+        },
+      },
+    },
   ];
 }

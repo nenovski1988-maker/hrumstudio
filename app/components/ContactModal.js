@@ -32,6 +32,7 @@ const TEXT = {
     sending: "Sending…",
     send: "Send message",
     note: "Your details are used only to reply to your message.",
+    privacy: "Privacy policy",
     preferEmail: "Prefer email? Write to",
     copy: "Copy",
     copied: "Copied",
@@ -57,6 +58,7 @@ const TEXT = {
     sending: "Изпращане…",
     send: "Изпрати",
     note: "Данните ви се използват само за отговор на съобщението.",
+    privacy: "Политика за поверителност",
     preferEmail: "Предпочитате имейл? Пишете на",
     copy: "Копирай",
     copied: "Копирано",
@@ -328,7 +330,8 @@ export default function ContactModal({
             </button>
 
             <p className="cm-note">
-              {t.note}
+              {t.note}{" "}
+              <a href={lang === "bg" ? "/bg/privacy" : "/privacy"} target="_blank" rel="noopener">{t.privacy}</a>
             </p>
 
             {emailLine}

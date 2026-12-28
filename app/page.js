@@ -476,21 +476,6 @@ product.
       </section>
 
 
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
-
-      <footer>
-        <div className="wrap footer-inner">
-          <span>HRUM STUDIO</span>
-
-          <span>Software · Websites · Digital Products</span>
-
-          <Link href="/tours">Virtual tours</Link>
-
-          <span>hrumstudio.online</span>
-        </div>
-      </footer>
 
       {/* Scroll анимации (anime.js) */}
       <ScrollReveal />

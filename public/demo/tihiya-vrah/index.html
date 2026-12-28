@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тихия връх — виртуален тур</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="pannellum.css">
 <style>
 /* VOICE: тих, топъл, планински — като брошура на бутиков хотел
@@ -39,6 +38,8 @@ button:focus-visible{outline:2px solid var(--cu2);outline-offset:2px}
 .panel .row{display:flex;gap:8px;margin-top:10px}
 .panel input{flex:1;font:16px Manrope,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #4a3c30;background:#15100c;color:var(--ink)}
 .panel .sub{margin:0;font-size:12.5px}
+.panel .note{margin:8px 0 0;font-size:11.5px;opacity:.7}
+.panel .note a{color:inherit;text-decoration:underline}
 .log{max-height:min(44vh,340px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0 10px;padding-right:2px}
 .m{padding:9px 12px;font-size:14px;line-height:1.45;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}
 .m.v{background:var(--wood2);border-radius:12px 12px 12px 4px;align-self:flex-start;color:var(--ink)}
@@ -104,6 +105,7 @@ body.riding .hs{display:none}
   <div class="log" id="log" aria-live="polite"></div>
   <div class="chips" id="chips"></div>
   <form class="row" id="askF"><input id="askI" placeholder="Попитайте Вела…" aria-label="Въпрос към Вела" autocomplete="off" maxlength="400"><button class="send" aria-label="Изпрати">➤</button></form>
+  <p class="note">Отговаря AI (Anthropic). Не пишете лични данни. <a href="/bg/privacy" target="_blank" rel="noopener">Поверителност</a></p>
 </section>
 <div class="toast glass" id="toast" role="status"></div>
 

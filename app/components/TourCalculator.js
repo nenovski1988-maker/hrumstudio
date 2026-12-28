@@ -68,6 +68,8 @@ const T = {
     },
     fail: "The request couldn't be sent. Please write to hello@hrumstudio.online.",
     note: "Your details are used only to reply to this request.",
+    privacy: "Privacy policy",
+    notOffer: "The estimate is not a binding offer; the final price is confirmed in writing.",
     eur: (v) => `€${v.toLocaleString("en-US")}`,
   },
   bg: {
@@ -121,6 +123,8 @@ const T = {
     },
     fail: "Запитването не можа да бъде изпратено. Моля, пишете на hello@hrumstudio.online.",
     note: "Данните ви се използват само за отговор на това запитване.",
+    privacy: "Политика за поверителност",
+    notOffer: "Сумата е ориентировъчна и не е обвързваща оферта; окончателната цена се потвърждава писмено.",
     eur: (v) => `${v.toLocaleString("bg-BG")} €`,
   },
 };
@@ -184,10 +188,11 @@ export default function TourCalculator({ lang = "en" }) {
   const [sel, setSel] = useState(DEFAULT_SELECTION);
   const [form, setForm] = useState({ object: "", name: "", email: "", phone: "", message: "", website: "" });
   const [state, setState] = useState({ status: "idle", error: "" });
-  const opened = useRef(Date.now());
+  const opened = useRef(0);
   const base = lang === "bg" ? "/bg/tours" : "/tours";
 
   useEffect(() => {
+    opened.current = Date.now();
     let alive = true;
     fetch("/api/tour-prices")
       .then((r) => r.json())
@@ -291,6 +296,7 @@ export default function TourCalculator({ lang = "en" }) {
             {q.monthly > 0 && <p className="tc-extra">+ {t.eur(q.monthly)} {t.perMonth}</p>}
             {q.yearly > 0 && <p className="tc-extra">+ {t.eur(q.yearly)} {t.perYear}</p>}
             <p className="tc-hint">{t.travel}</p>
+            <p className="tc-hint">{t.notOffer}</p>
           </div>
         </section>
 
@@ -332,7 +338,10 @@ export default function TourCalculator({ lang = "en" }) {
                   <button className="btn btn-primary" disabled={state.status === "sending"}>
                     {state.status === "sending" ? t.sending : `${t.send} · ${t.eur(q.total)}`}
                   </button>
-                  <span className="tc-hint">{t.note}</span>
+                  <span className="tc-hint">
+                    {t.note}{" "}
+                    <a href={lang === "bg" ? "/bg/privacy" : "/privacy"} target="_blank" rel="noopener">{t.privacy}</a>
+                  </span>
                 </div>
               </form>
             )}

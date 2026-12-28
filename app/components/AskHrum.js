@@ -222,7 +222,8 @@ export default function AskHrum() {
           </form>
 
           <p className="ask-note">
-            AI assistant. Your messages are processed to answer you.
+            AI assistant. Your messages are processed by Anthropic to answer you. Don’t share sensitive data.{" "}
+            <a href={pathname?.startsWith("/bg") ? "/bg/privacy" : "/privacy"}>Privacy</a>
           </p>
         </div>
       )}

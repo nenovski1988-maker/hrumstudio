@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import SiteFooter from "./components/SiteFooter";
 import AskHrum from "./components/AskHrum";
 
 const spaceGrotesk = Space_Grotesk({
@@ -101,6 +102,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {children}
+        <SiteFooter />
         <Analytics />
         <AskHrum />
       </body>

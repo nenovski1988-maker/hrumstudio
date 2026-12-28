@@ -137,6 +137,12 @@ export default function ToursPage({ lang = "en" }) {
           <h2>{c.cta.title}</h2>
 
           <div className="product-cta-actions">
+            <a
+              href={lang === "bg" ? "/bg/tours/calculator" : "/tours/calculator"}
+              className="btn btn-secondary"
+            >
+              {lang === "bg" ? "Изчислете цената" : "Calculate the price"}
+            </a>
             <ContactModal
               label={c.cta.button}
               className="btn btn-primary"

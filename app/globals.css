@@ -2456,3 +2456,234 @@ footer {
 html.intro-skip #hero-intro {
   display: none;
 }
+
+/* ============================================================
+   Калкулатор за виртуален тур — app/components/TourCalculator.js
+   ============================================================ */
+
+.tc-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.tc-hint {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+  color: var(--gray-dim);
+}
+
+.tc-check-label {
+  display: block;
+  color: var(--off-white);
+}
+
+/* Отметки */
+.tc-check {
+  display: grid;
+  grid-template-columns: var(--space-5) 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  cursor: pointer;
+}
+
+.tc-check input {
+  appearance: none;
+  width: var(--space-5);
+  height: var(--space-5);
+  margin: var(--space-1) 0 0;
+  border: var(--border);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+}
+
+.tc-check input:checked {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+.tc-check input:focus-visible,
+.tc-choice input:focus-visible + *,
+.tc-stepper button:focus-visible {
+  outline: var(--border-accent);
+  outline-offset: var(--space-1);
+}
+
+.tc-check.is-disabled {
+  cursor: not-allowed;
+}
+
+.tc-check.is-disabled .tc-check-label {
+  color: var(--gray-dim);
+}
+
+.tc-check.is-disabled input {
+  cursor: not-allowed;
+}
+
+/* Брояч */
+.tc-count {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.tc-stepper {
+  display: flex;
+}
+
+.tc-stepper button {
+  width: var(--control-h);
+  min-height: var(--control-h);
+  border: var(--border);
+  background: transparent;
+  color: var(--off-white);
+  font-size: var(--text-body);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+}
+
+.tc-stepper button:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.tc-stepper .cm-input {
+  width: calc(var(--control-h) * 1.6);
+  text-align: center;
+  border-left: none;
+  border-right: none;
+  -moz-appearance: textfield;
+}
+
+.tc-stepper .cm-input::-webkit-outer-spin-button,
+.tc-stepper .cm-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Избор от няколко */
+.tc-choice {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.tc-choice legend {
+  margin-bottom: var(--space-3);
+}
+
+.tc-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tc-choice-row label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  padding: 0 var(--space-4);
+  border: var(--border);
+  color: var(--gray);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+}
+
+.tc-choice-row label:hover {
+  border-color: var(--gray-dim);
+  color: var(--off-white);
+}
+
+.tc-choice-row label.is-on {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.tc-choice-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tc-choice-row label:has(input:focus-visible) {
+  outline: var(--border-accent);
+  outline-offset: var(--space-1);
+}
+
+/* Сметка */
+.tc-lines {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tc-lines td {
+  padding: var(--space-3) 0;
+  border-bottom: var(--border);
+  color: var(--gray);
+  vertical-align: top;
+}
+
+.tc-lines td:last-child {
+  padding-left: var(--space-6);
+  text-align: right;
+  white-space: nowrap;
+  color: var(--off-white);
+  font-family: var(--font-plex-mono), monospace;
+}
+
+.tc-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.tc-total-sum {
+  font-family: var(--font-grotesk), sans-serif;
+  font-size: var(--text-headline);
+  line-height: var(--leading-none);
+  color: var(--mint);
+}
+
+.tc-extra {
+  margin: 0;
+  color: var(--off-white);
+  font-family: var(--font-plex-mono), monospace;
+}
+
+/* Запитване */
+.tc-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.tc-wide {
+  grid-column: 1 / -1;
+}
+
+.tc-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@media (max-width: 700px) {
+  .tc-form {
+    grid-template-columns: 1fr;
+  }
+
+  .tc-count {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}

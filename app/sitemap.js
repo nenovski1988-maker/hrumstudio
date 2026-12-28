@@ -60,5 +60,29 @@ export default function sitemap() {
         },
       },
     },
+    {
+      url: "https://www.hrumstudio.online/tours/calculator",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: "https://www.hrumstudio.online/tours/calculator",
+          bg: "https://www.hrumstudio.online/bg/tours/calculator",
+        },
+      },
+    },
+    {
+      url: "https://www.hrumstudio.online/bg/tours/calculator",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: "https://www.hrumstudio.online/tours/calculator",
+          bg: "https://www.hrumstudio.online/bg/tours/calculator",
+        },
+      },
+    },
   ];
 }

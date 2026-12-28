@@ -13,8 +13,7 @@ export const DEFAULT_PRICES = {
   p3: 9,        // панорама над 30
   ret: 3,       // ретуш на панорама
   info: 5,      // инфо точка
-  droneF: 120,  // дрон — такса на оператора
-  droneP: 25,   // дрон 360° панорама
+  droneF: 120,  // дрон — една 360° панорама от въздуха, фиксирана цена
   brand: 30,    // брандиране
   map: 40,      // план / карта
   gsv: 30,      // панорами в Google Maps
@@ -46,7 +45,6 @@ export const DEFAULT_SELECTION = {
   panos: 15,
   info: 5,
   drone: false,
-  dpanos: 2,
   brand: true,
   map: false,
   gsv: true,
@@ -71,7 +69,6 @@ export function normalizeSelection(raw = {}) {
     panos: int(s.panos, 1, 200),
     info: int(s.info, 0, 100),
     drone,
-    dpanos: drone ? int(s.dpanos, 0, 20) : 0,
     brand: s.brand === true,
     map: s.map === true,
     // Апартаментите под наем/за продажба нямат профил в Google Maps
@@ -118,7 +115,7 @@ export function computeTourQuote(selection, prices) {
   const build = items.reduce((t, x) => t + x.value, 0);
   if (s.langs) items.push({ key: "langs", n: s.langs, value: (build * P.lang / 100) * s.langs });
   if (s.rush) items.push({ key: "rush", value: build * P.rush / 100 });
-  if (s.drone) items.push({ key: "drone", n: s.dpanos, value: P.droneF + s.dpanos * P.droneP });
+  if (s.drone) items.push({ key: "drone", value: P.droneF });
 
   let monthly = 0;
   if (s.ai === "chat") { items.push({ key: "aiChat", value: P.chatS }); monthly = P.chatM; }
@@ -148,7 +145,7 @@ export const ITEM_LABELS = {
     map: () => "Floor plan / map",
     langs: (n) => `${n} extra ${n === 1 ? "language" : "languages"}`,
     rush: () => "Express delivery (48 h)",
-    drone: (n) => (n ? `Drone shoot + ${n} aerial 360° panoramas` : "Drone shoot"),
+    drone: () => "Drone shoot — aerial 360° panorama",
     aiChat: () => "AI chat assistant — setup",
     aiAvatar: () => "AI avatar assistant — setup",
     minimum: () => "Up to the minimum order",
@@ -162,7 +159,7 @@ export const ITEM_LABELS = {
     map: () => "План / карта",
     langs: (n) => `${n} доп. ${n === 1 ? "език" : "езика"}`,
     rush: () => "Спешна изработка (48 ч)",
-    drone: (n) => (n ? `Заснемане с дрон + ${n} дрон 360° панорами` : "Заснемане с дрон"),
+    drone: () => "Заснемане с дрон — 360° панорама от въздуха",
     aiChat: () => "AI чат асистент — изработка",
     aiAvatar: () => "AI аватар — изработка",
     minimum: () => "До минималната поръчка",

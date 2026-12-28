@@ -30,8 +30,7 @@ const T = {
     info: "Info points",
     infoHint: "Text or photo pinned inside the tour: amenities, menu, prices.",
     drone: "Drone shoot",
-    droneHint: "Aerial view of the property and the area.",
-    dpanos: "Aerial 360° panoramas",
+    droneHint: "One aerial 360° panorama of the property and the area.",
     brand: "Branding",
     brandHint: "Your logo, colours and a contact button in the tour.",
     map: "Floor plan / map with points",
@@ -84,8 +83,7 @@ const T = {
     info: "Инфо точки",
     infoHint: "Текст или снимка в тура: удобства, меню, цени.",
     drone: "Заснемане с дрон",
-    droneHint: "Изглед отгоре към обекта и района.",
-    dpanos: "Дрон 360° панорами",
+    droneHint: "Една 360° панорама от въздуха към обекта и района.",
     brand: "Брандиране",
     brandHint: "Ваше лого, цветове и бутон за контакт в тура.",
     map: "План / карта с точки",
@@ -251,7 +249,6 @@ export default function TourCalculator({ lang = "en" }) {
           <div className="tc-block">
             <Count id="tc-panos" label={t.panos} hint={t.panosHint} value={s.panos} min={1} max={200} onChange={set("panos")} />
             <Toggle id="tc-drone" label={t.drone} hint={t.droneHint} checked={s.drone} onChange={set("drone")} />
-            {s.drone && <Count id="tc-dpanos" label={t.dpanos} value={s.dpanos} min={0} max={20} onChange={set("dpanos")} />}
           </div>
         </section>
 

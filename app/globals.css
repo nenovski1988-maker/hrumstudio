@@ -154,9 +154,10 @@ body {
 }
 
 body {
-  background-image: url("/texture.png");
+  /* Огледално слепена текстура (2×2) — без видими шевове между плочките */
+  background-image: url("/texture-seamless.jpg");
   background-repeat: repeat;
-  background-size: 620px 620px;
+  background-size: 1240px 1240px;
   background-blend-mode: soft-light;
   background-color: var(--charcoal);
 }
@@ -358,19 +359,17 @@ nav .wrap {
 
   opacity: 0.9;
 
+  /* Ръбовете на картинката (ляв, горен, долен) избледняват плавно до прозрачно,
+     за да няма видим правоъгълник; логото остава цяло. Десният ръб е извън екрана. */
   -webkit-mask-image:
-    radial-gradient(
-      ellipse 62% 62% at 58% 46%,
-      #000 60%,
-      transparent 88%
-    );
+    linear-gradient(to right, transparent 0%, #000 16%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
+  -webkit-mask-composite: source-in;
 
   mask-image:
-    radial-gradient(
-      ellipse 62% 62% at 58% 46%,
-      #000 60%,
-      transparent 88%
-    );
+    linear-gradient(to right, transparent 0%, #000 16%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .hero-ctas {
@@ -2745,8 +2744,3 @@ html.intro-skip #hero-intro {
   color: var(--mint);
 }
 
-.footer-legal {
-  margin-top: var(--space-4);
-  flex-wrap: wrap;
-  text-transform: none;
-}

@@ -3,6 +3,7 @@
 ========================================================= */
 
 :root {
+  --black: #0A0B0C;       /* равният фон на страниците */
   --charcoal: #17191B;
   --charcoal-2: #1E2124;
   --line: #31353798;
@@ -144,7 +145,7 @@ html {
 
 html,
 body {
-  background: var(--charcoal);
+  background: var(--black);
   color: var(--off-white);
 
   font-family: var(--font-plex-sans), sans-serif;
@@ -154,12 +155,9 @@ body {
 }
 
 body {
-  /* Огледално слепена текстура (2×2) — без видими шевове между плочките */
-  background-image: url("/texture-seamless.jpg");
-  background-repeat: repeat;
-  background-size: 1240px 1240px;
-  background-blend-mode: soft-light;
-  background-color: var(--charcoal);
+  /* Равен черен фон. Текстура има само под логото в hero (картинката
+     hero-mark.png), която избледнява в черното — виж .hero-mark img */
+  background: var(--black);
 }
 
 h1,
@@ -359,16 +357,19 @@ nav .wrap {
 
   opacity: 0.9;
 
-  /* Ръбовете на картинката (ляв, горен, долен) избледняват плавно до прозрачно,
-     за да няма видим правоъгълник; логото остава цяло. Десният ръб е извън екрана. */
+  /* Овал около логото (както беше в началото) + плавно избледняване към
+     левия, горния и долния ръб, за да няма видим правоъгълник върху черния фон.
+     Десният ръб е извън екрана. */
   -webkit-mask-image:
+    radial-gradient(ellipse 62% 62% at 58% 46%, #000 55%, transparent 90%),
     linear-gradient(to right, transparent 0%, #000 16%),
-    linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
-  -webkit-mask-composite: source-in;
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 66%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
 
   mask-image:
+    radial-gradient(ellipse 62% 62% at 58% 46%, #000 55%, transparent 90%),
     linear-gradient(to right, transparent 0%, #000 16%),
-    linear-gradient(to bottom, transparent 0%, #000 12%, #000 68%, transparent 100%);
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 66%, transparent 100%);
   mask-composite: intersect;
 }
 

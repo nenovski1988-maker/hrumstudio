@@ -42,13 +42,13 @@ function content(lang) {
           body: [
             <ul key="l">
               <li>
-                <strong>Контактна форма.</strong> Име (по желание), имейл и съобщение. Използваме ги, за да ви отговорим. Основание: предприемане на стъпки по ваше искане преди сключване на договор и законен интерес да отговаряме на запитвания (чл. 6, ал. 1, б. „б“ и „е“ от Регламент (ЕС) 2016/679, GDPR).
+                <strong>Контактна форма.</strong> Име (по желание), имейл и съобщение. Използваме ги, за да ви отговорим, и ги пазим в нашата система за клиенти. Основание: предприемане на стъпки по ваше искане преди сключване на договор и законен интерес да отговаряме на запитвания (чл. 6, ал. 1, б. „б“ и „е“ от Регламент (ЕС) 2016/679, GDPR).
               </li>
               <li>
                 <strong>Калкулатор за виртуален тур.</strong> Име на обекта, вашето име и телефон (по желание), имейл, съобщение, избраните опции и изчислената цена. Използваме ги, за да ви изпратим оферта и да проследим запитването. Основание: стъпки преди сключване на договор (чл. 6, ал. 1, б. „б“).
               </li>
               <li>
-                <strong>Чат асистентът Ask HRUM.</strong> Текстът на съобщенията ви се изпраща на AI модел, за да се генерира отговор. Ако сами поискате студиото да се свърже с вас, асистентът предава името, имейла и описанието на проекта ви. Основание: законен интерес да отговаряме на въпроси и стъпки преди договор (чл. 6, ал. 1, б. „е“ и „б“). Разговорите не се записват на нашия сървър.
+                <strong>Чат асистентът Ask HRUM.</strong> Текстът на съобщенията ви се изпраща на AI модел, за да се генерира отговор. Ако сами поискате студиото да се свърже с вас, името, имейлът и описанието на проекта ви се записват в нашата система за клиенти. Основание: законен интерес да отговаряме на въпроси и стъпки преди договор (чл. 6, ал. 1, б. „е“ и „б“). Самият разговор не се пази при нас.
               </li>
               <li>
                 <strong>Демото „Тихия връх“ и асистентът Вела.</strong> Въпросите ви се изпращат на AI модел само за да се генерира отговор и не се записват при нас. Хотелът е измислен, моля не пишете лични данни.
@@ -72,8 +72,8 @@ function content(lang) {
             <p key="i">За да работи сайтът, използваме следните доставчици. Те обработват данните само колкото е нужно за услугата си:</p>,
             <ul key="l">
               <li><strong>Vercel Inc.</strong> (САЩ): хостинг на сайта, сървърни журнали и статистиката за посещения.</li>
-              <li><strong>Supabase</strong> (сървъри в Ирландия, ЕС): съхранение на запитванията от калкулатора в нашата система за клиенти.</li>
-              <li><strong>Telegram</strong>: известия до студиото за нови запитвания от формата, калкулатора и чата.</li>
+              <li><strong>Supabase</strong> (сървъри в Ирландия, ЕС): съхранение на запитванията от формата, калкулатора и чата в нашата система за клиенти.</li>
+              <li><strong>Telegram</strong>: кратко известие до студиото, че има ново запитване. Известието не съдържа лични данни: без имена, имейли, телефони и текст на съобщения.</li>
               <li><strong>Anthropic PBC</strong> (САЩ): AI моделът, който отговаря в чата Ask HRUM и в демото. Anthropic не обучава модели с тези данни и ги изтрива до 30 дни, освен ако не се налага по закон или за спазване на правилата му за употреба.</li>
               <li><strong>Google</strong> (Gmail): кореспонденцията, когато ви отговаряме по имейл.</li>
             </ul>,
@@ -175,13 +175,13 @@ function content(lang) {
         body: [
           <ul key="l">
             <li>
-              <strong>Contact form.</strong> Name (optional), email and message, used to reply to you. Legal basis: steps taken at your request before entering into a contract, and our legitimate interest in answering enquiries (Art. 6(1)(b) and (f) GDPR).
+              <strong>Contact form.</strong> Name (optional), email and message, used to reply to you and kept in our client system. Legal basis: steps taken at your request before entering into a contract, and our legitimate interest in answering enquiries (Art. 6(1)(b) and (f) GDPR).
             </li>
             <li>
               <strong>Virtual tour calculator.</strong> Property name, your name and phone (optional), email, message, the options you chose and the calculated price, used to send you an offer and follow up your request. Legal basis: steps before entering into a contract (Art. 6(1)(b)).
             </li>
             <li>
-              <strong>Ask HRUM chat assistant.</strong> The text of your messages is sent to an AI model to generate a reply. If you ask the studio to contact you, the assistant passes on your name, email and project description. Legal basis: legitimate interest in answering questions and steps before a contract (Art. 6(1)(f) and (b)). Conversations are not stored on our server.
+              <strong>Ask HRUM chat assistant.</strong> The text of your messages is sent to an AI model to generate a reply. If you ask the studio to contact you, your name, email and project description are saved in our client system. Legal basis: legitimate interest in answering questions and steps before a contract (Art. 6(1)(f) and (b)). The conversation itself is not kept by us.
             </li>
             <li>
               <strong>The Tihiya Vrah demo and its assistant Vela.</strong> Your questions are sent to an AI model only to generate a reply and are not stored by us. The hotel is fictional, so please don’t enter personal data.
@@ -205,8 +205,8 @@ function content(lang) {
           <p key="i">To run the site we use the following providers. They process data only as far as their service requires:</p>,
           <ul key="l">
             <li><strong>Vercel Inc.</strong> (USA): website hosting, server logs and visit statistics.</li>
-            <li><strong>Supabase</strong> (servers in Ireland, EU): storage of calculator requests in our client system.</li>
-            <li><strong>Telegram</strong>: notifications to the studio about new requests from the form, the calculator and the chat.</li>
+            <li><strong>Supabase</strong> (servers in Ireland, EU): storage of requests from the form, the calculator and the chat in our client system.</li>
+            <li><strong>Telegram</strong>: a short notice to the studio that a new request has arrived. It contains no personal data: no names, emails, phone numbers or message text.</li>
             <li><strong>Anthropic PBC</strong> (USA): the AI model that answers in the Ask HRUM chat and in the demo. Anthropic does not train models on this data and deletes it within 30 days, unless it has to keep it longer by law or to enforce its usage policy.</li>
             <li><strong>Google</strong> (Gmail): correspondence when we reply to you by email.</li>
           </ul>,

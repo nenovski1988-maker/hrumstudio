@@ -5,7 +5,8 @@
 // Базата знания е в ./knowledge.js.
 
 import { KNOWLEDGE } from './knowledge';
-import { sendTelegram } from '../../lib/telegram';
+import { sendTelegram, APP_URL } from '../../lib/telegram';
+import { saveLead } from '../../lib/leads';
 
 const MODEL = 'claude-sonnet-5-5';
 
@@ -99,29 +100,30 @@ function extractLead(text) {
   return { text: stripped, lead };
 }
 
-async function sendToTelegram(lead, messages, reply) {
-  const context = [...messages, { role: 'assistant', content: reply }]
-    .slice(-6)
-    .map((m) => `${m.role === 'user' ? 'Visitor' : 'Ask HRUM'}: ${m.content}`)
-    .join('\n');
-
-  const body = [
-    'New lead from Ask HRUM (hrumstudio.online)',
+// Записва запитването в „HRUM турове“ и праща известие без лични данни.
+// Пази се само това, което посетителят е потвърдил (име, имейл, проект, бюджет, срок),
+// не и целият разговор.
+async function saveChatLead(lead) {
+  const notes = [
+    'Запитване през чата Ask HRUM на сайта.',
     '',
-    `Name: ${lead.name || '-'}`,
-    `Email: ${lead.email}`,
-    `Project: ${lead.project}`,
-    `Budget: ${lead.budget || '-'}`,
-    `Timeline: ${lead.timeline || '-'}`,
-    '',
-    'Last messages:',
-    context,
+    `Проект: ${lead.project || '-'}`,
+    `Бюджет: ${lead.budget || '-'}`,
+    `Срок: ${lead.timeline || '-'}`,
   ].join('\n');
 
-  return sendTelegram(body, 'Ask HRUM');
+  const saved = await saveLead({
+    name: lead.name || lead.email,
+    email: lead.email,
+    notes,
+    next: 'Отговори на запитването от чата',
+    source: 'site-chat',
+  });
+  if (saved) await sendTelegram(`Ново запитване през чата Ask HRUM.\nВиж в HRUM турове: ${APP_URL}`, 'Ask HRUM');
+  return saved;
 }
 
-// Изречение за резервен контакт, ако запитването не е стигнало до Telegram
+// Изречение за резервен контакт, ако запитването не е записано
 function fallbackNote(messages) {
   const lastUser = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
   return /[а-яё]/i.test(lastUser)
@@ -181,7 +183,7 @@ export async function POST(req) {
     // Изпращаме само веднъж на разговор (клиентът казва дали вече е изпратено)
     let leadOk = false;
     if (lead && body?.leadSent !== true) {
-      leadOk = await sendToTelegram(lead, messages, text);
+      leadOk = await saveChatLead(lead);
       if (!leadOk) text = `${text} ${fallbackNote(messages)}`.trim();
     }
 

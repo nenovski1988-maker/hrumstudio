@@ -36,10 +36,11 @@ export async function getTourPrices() {
 }
 
 // Записва нов контакт в приложението. Връща true при успех.
+// При грешка в логовете НЕ се пишат личните данни.
 export async function saveTourLead(id, data) {
   const c = cfg();
   if (!c) {
-    console.warn("Tours: Supabase keys missing, lead not saved:\n" + JSON.stringify(data));
+    console.warn("Tours: Supabase keys missing, lead not saved");
     return false;
   }
   try {
@@ -50,9 +51,9 @@ export async function saveTourLead(id, data) {
       signal: AbortSignal.timeout(8000),
     });
     if (r.ok) return true;
-    console.error("Tours: could not save lead", r.status, await r.text(), JSON.stringify(data));
+    console.error("Tours: could not save lead", r.status, (await r.text()).slice(0, 300));
   } catch (e) {
-    console.error("Tours: save request failed", e, JSON.stringify(data));
+    console.error("Tours: save request failed", e?.name || "error");
   }
   return false;
 }

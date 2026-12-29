@@ -1,11 +1,13 @@
 // Файл: app/api/tour-quote/route.js
 // POST /api/tour-quote — запитване от калкулатора на /tours/calculator.
 // Сървърът смята цената наново с текущите цени (за да няма разминаване с видяното),
-// записва запитването като контакт в приложението „HRUM турове“ и праща известие в Telegram.
+// записва запитването като контакт в приложението „HRUM турове“ (app/lib/leads.js)
+// и праща в Telegram само кратко известие без лични данни.
 
 import { computeTourQuote, itemLabel, OBJECT_TYPES } from "../../lib/tourPricing";
-import { getTourPrices, saveTourLead } from "../../lib/toursStore";
-import { sendTelegram } from "../../lib/telegram";
+import { getTourPrices } from "../../lib/toursStore";
+import { saveLead, todaySofia } from "../../lib/leads";
+import { sendTelegram, APP_URL } from "../../lib/telegram";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_FILL_MS = 4000; // по-бързо попълване = бот
@@ -25,8 +27,7 @@ function limited(ip) {
 }
 
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Sofia" }).format(new Date());
-const newId = () => "web" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const today = todaySofia;
 
 export async function POST(req) {
   const ip = (req.headers.get("x-forwarded-for") || "x").split(",")[0].trim();
@@ -80,42 +81,29 @@ export async function POST(req) {
     message ? `\nСъобщение от клиента:\n${message}` : "",
   ].filter((x) => x !== "").join("\n");
 
-  const now = Date.now();
-  const saved = await saveTourLead(newId(), {
+  const saved = await saveLead({
     name: object,
     type: OBJECT_TYPES[s.type],
-    lead: "Миро",
     email,
     contact: [phone, name].filter(Boolean).join(" · "),
-    status: "Активен",
-    reply: "Да",
-    channel: "Друго",
-    sent: today(),
     next: "Отговори на запитването от сайта",
-    due: today(),
     value: q.total,
     notes,
-    source: "site",
-    quote: { ...q, lang, at: new Date(now).toISOString() },
-    created: now,
-    updated: now,
+    source: "site-calculator",
+    quote: { ...q, lang, at: new Date().toISOString() },
   });
+  // Ако не е записано, казваме на посетителя да пише по имейл
+  if (!saved) return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
 
-  const tg = await sendTelegram(
+  // Известие без лични данни: само вид обект и сума
+  await sendTelegram(
     [
-      "Ново запитване от калкулатора за турове (hrumstudio.online)",
-      `Обект: ${object} (${OBJECT_TYPES[s.type]})`,
-      `Контакт: ${name || "-"} · ${email}${phone ? " · " + phone : ""}`,
-      "",
-      ...lines,
-      `Общо: ${eur(q.total)} без ДДС`,
-      ...extras,
-      message ? `\nСъобщение:\n${message}` : "",
-      saved ? "\nЗаписано в HRUM турове." : "\n⚠ НЕ е записано в HRUM турове — добави го ръчно.",
+      `Ново запитване от калкулатора за турове: ${OBJECT_TYPES[s.type]}, ${eur(q.total)} без ДДС` +
+        (q.monthly ? ` + ${q.monthly} €/мес.` : ""),
+      `Виж в HRUM турове: ${APP_URL}`,
     ].join("\n"),
     "Tour quote"
   );
 
-  if (!saved && !tg) return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
   return Response.json({ ok: true, total: q.total, monthly: q.monthly, yearly: q.yearly });
 }

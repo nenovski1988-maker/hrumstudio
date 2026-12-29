@@ -1,8 +1,10 @@
 // Файл: app/api/contact/route.js
 // API за формата за контакт (app/components/ContactModal.js).
-// Изпраща съобщението в Telegram чрез общия помощник app/lib/telegram.js.
+// Записва съобщението като контакт в „HRUM турове“ (app/lib/leads.js) и праща
+// в Telegram само кратко известие без лични данни (app/lib/telegram.js).
 
-import { sendTelegram } from '../../lib/telegram';
+import { sendTelegram, APP_URL } from '../../lib/telegram';
+import { saveLead } from '../../lib/leads';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_FILL_MS = 3000; // по-бързо попълване = бот
@@ -22,11 +24,11 @@ function limited(ip) {
   return arr.length > PER_HOUR;
 }
 
-// Позволени източници (ContactModal source → текст в известието)
+// Позволени източници (ContactModal source → текст в приложението и известието)
 const SOURCES = {
-  homepage: 'Homepage',
-  'inbox-radar': 'Inbox Radar page',
-  tours: 'Tours page',
+  homepage: 'началната страница',
+  'inbox-radar': 'страницата Inbox Radar',
+  tours: 'страницата за турове',
 };
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -68,24 +70,23 @@ export async function POST(req) {
     return Response.json({ ok: false, error: 'bad_name' }, { status: 400 });
   }
 
-  const source = Object.hasOwn(SOURCES, body?.source) ? SOURCES[body.source] : 'unknown';
-
-  const text = [
-    'New message from contact form (hrumstudio.online)',
-    `Source: ${source}`,
-    '',
-    `Name: ${name || '-'}`,
-    `Email: ${email}`,
-    '',
-    'Message:',
-    message,
-  ].join('\n');
+  const source = Object.hasOwn(SOURCES, body?.source) ? SOURCES[body.source] : 'сайта';
 
   // Към лимита се броят само реалните изпращания
   if (limited(ip)) return Response.json({ ok: false, error: 'rate_limited' }, { status: 429 });
 
-  const sent = await sendTelegram(text, 'Contact');
-  if (!sent) return Response.json({ ok: false, error: 'send_failed' }, { status: 502 });
+  const saved = await saveLead({
+    name: name || email,
+    email,
+    notes: `Съобщение от контактната форма (${source}):\n\n${message}`,
+    next: 'Отговори на съобщението от сайта',
+    source: 'site-contact',
+  });
+  // Ако не е записано, казваме на посетителя да пише по имейл (формата показва адреса)
+  if (!saved) return Response.json({ ok: false, error: 'send_failed' }, { status: 502 });
+
+  // Известие без лични данни
+  await sendTelegram(`Ново съобщение от контактната форма (${source}).\nВиж в HRUM турове: ${APP_URL}`, 'Contact');
 
   return Response.json({ ok: true });
 }

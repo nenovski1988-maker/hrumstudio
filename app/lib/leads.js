@@ -1,6 +1,6 @@
 // Файл: app/lib/leads.js
 // Общ запис на запитвания от сайта (контактна форма, калкулатор, чат Ask HRUM)
-// като нови контакти в приложението „HRUM турове“ (Supabase, ЕС).
+// като нови контакти в приложението VOTA (Supabase, ЕС).
 // Telegram получава само кратко известие без лични данни — app/lib/telegram.js.
 
 import { saveTourLead } from "./toursStore";

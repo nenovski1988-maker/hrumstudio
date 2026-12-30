@@ -1,6 +1,6 @@
 // Файл: app/api/contact/route.js
 // API за формата за контакт (app/components/ContactModal.js).
-// Записва съобщението като контакт в „HRUM турове“ (app/lib/leads.js) и праща
+// Записва съобщението като контакт в VOTA (app/lib/leads.js) и праща
 // в Telegram само кратко известие без лични данни (app/lib/telegram.js).
 
 import { sendTelegram, APP_URL } from '../../lib/telegram';
@@ -86,7 +86,7 @@ export async function POST(req) {
   if (!saved) return Response.json({ ok: false, error: 'send_failed' }, { status: 502 });
 
   // Известие без лични данни
-  await sendTelegram(`Ново съобщение от контактната форма (${source}).\nВиж в HRUM турове: ${APP_URL}`, 'Contact');
+  await sendTelegram(`Ново съобщение от контактната форма (${source}).\nВиж във VOTA: ${APP_URL}`, 'Contact');
 
   return Response.json({ ok: true });
 }

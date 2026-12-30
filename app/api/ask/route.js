@@ -100,7 +100,7 @@ function extractLead(text) {
   return { text: stripped, lead };
 }
 
-// Записва запитването в „HRUM турове“ и праща известие без лични данни.
+// Записва запитването в VOTA и праща известие без лични данни.
 // Пази се само това, което посетителят е потвърдил (име, имейл, проект, бюджет, срок),
 // не и целият разговор.
 async function saveChatLead(lead) {
@@ -119,7 +119,7 @@ async function saveChatLead(lead) {
     next: 'Отговори на запитването от чата',
     source: 'site-chat',
   });
-  if (saved) await sendTelegram(`Ново запитване през чата Ask HRUM.\nВиж в HRUM турове: ${APP_URL}`, 'Ask HRUM');
+  if (saved) await sendTelegram(`Ново запитване през чата Ask HRUM.\nВиж във VOTA: ${APP_URL}`, 'Ask HRUM');
   return saved;
 }
 

@@ -2,7 +2,7 @@
 
 // Файл: app/components/TourCalculator.js
 // Калкулатор за виртуален тур — /tours/calculator (EN) и /bg/tours/calculator (BG).
-// Сметката е в app/lib/tourPricing.js (същата формула като в приложението „HRUM турове“).
+// Сметката е в app/lib/tourPricing.js (същата формула като в приложението VOTA).
 // Цените идват от app/api/tour-prices; запитването отива към app/api/tour-quote,
 // където сървърът смята наново и го записва в приложението.
 

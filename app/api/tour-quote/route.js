@@ -1,7 +1,7 @@
 // Файл: app/api/tour-quote/route.js
 // POST /api/tour-quote — запитване от калкулатора на /tours/calculator.
 // Сървърът смята цената наново с текущите цени (за да няма разминаване с видяното),
-// записва запитването като контакт в приложението „HRUM турове“ (app/lib/leads.js)
+// записва запитването като контакт в приложението VOTA (app/lib/leads.js)
 // и праща в Telegram само кратко известие без лични данни.
 
 import { computeTourQuote, itemLabel, OBJECT_TYPES } from "../../lib/tourPricing";
@@ -100,7 +100,7 @@ export async function POST(req) {
     [
       `Ново запитване от калкулатора за турове: ${OBJECT_TYPES[s.type]}, ${eur(q.total)} без ДДС` +
         (q.monthly ? ` + ${q.monthly} €/мес.` : ""),
-      `Виж в HRUM турове: ${APP_URL}`,
+      `Виж във VOTA: ${APP_URL}`,
     ].join("\n"),
     "Tour quote"
   );

@@ -7,8 +7,39 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const GREETING =
-  "Hi, I'm the AI assistant of HRUM STUDIO. Ask me about the studio's work, products or what it can build for you.";
+// Текстовете на чата: на страниците под /bg са на български.
+const TEXT = {
+  en: {
+    greeting:
+      "Hi, I'm the AI assistant of HRUM STUDIO. Ask me about the studio's work, products or what it can build for you.",
+    sub: "AI assistant",
+    close: "Close chat",
+    you: "You: ",
+    typingLabel: "Assistant is typing",
+    typing: "typing…",
+    yourMessage: "Your message",
+    placeholder: "Type your question…",
+    send: "Send",
+    note: "AI assistant. Your messages are processed by Anthropic to answer you. Don’t share sensitive data.",
+    privacy: "Privacy",
+    toggleClose: "Close",
+  },
+  bg: {
+    greeting:
+      "Здравейте, аз съм AI асистентът на HRUM STUDIO. Питайте ме за проектите, продуктите на студиото или какво може да направи за вас.",
+    sub: "AI асистент",
+    close: "Затвори чата",
+    you: "Вие: ",
+    typingLabel: "Асистентът пише",
+    typing: "пише…",
+    yourMessage: "Вашето съобщение",
+    placeholder: "Напишете въпроса си…",
+    send: "Изпрати",
+    note: "AI асистент. Съобщенията ви се обработват от Anthropic, за да ви отговорим. Не споделяйте чувствителни данни.",
+    privacy: "Поверителност",
+    toggleClose: "Затвори",
+  },
+};
 
 const hasCyrillic = (s) => /[а-яё]/i.test(s || "");
 
@@ -23,11 +54,13 @@ function introVisible() {
 export default function AskHrum() {
   const pathname = usePathname();
   const hidden = pathname?.startsWith("/demo");
+  const isBg = pathname === "/bg" || pathname?.startsWith("/bg/");
+  const t = TEXT[isBg ? "bg" : "en"];
 
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { role: "assistant", content: GREETING, kind: "greeting" },
+    { role: "assistant", content: t.greeting, kind: "greeting" },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -157,13 +190,13 @@ export default function AskHrum() {
               <p className="ask-title" id="ask-title">
                 Ask HRUM
               </p>
-              <p className="ask-sub">AI assistant</p>
+              <p className="ask-sub">{t.sub}</p>
             </div>
 
             <button
               type="button"
               className="ask-close"
-              aria-label="Close chat"
+              aria-label={t.close}
               onClick={() => {
                 setOpen(false);
                 toggleRef.current?.focus();
@@ -185,21 +218,21 @@ export default function AskHrum() {
                 key={i}
                 className={`ask-msg ask-msg-${m.role}${m.kind ? ` ask-msg-${m.kind}` : ""}`}
               >
-                {m.role === "user" && <span className="sr-only">You: </span>}
+                {m.role === "user" && <span className="sr-only">{t.you}</span>}
                 {m.content}
               </p>
             ))}
 
             {busy && (
-              <p className="ask-typing" aria-label="Assistant is typing">
-                typing…
+              <p className="ask-typing" aria-label={t.typingLabel}>
+                {t.typing}
               </p>
             )}
           </div>
 
           <form className="ask-form" onSubmit={send}>
             <label htmlFor="ask-input" className="sr-only">
-              Your message
+              {t.yourMessage}
             </label>
             <input
               id="ask-input"
@@ -208,7 +241,7 @@ export default function AskHrum() {
               type="text"
               autoComplete="off"
               maxLength={600}
-              placeholder="Type your question…"
+              placeholder={t.placeholder}
               value={input}
               onChange={(e) => setInput(e.target.value)}
             />
@@ -217,13 +250,13 @@ export default function AskHrum() {
               className="ask-send"
               disabled={busy || !input.trim()}
             >
-              Send
+              {t.send}
             </button>
           </form>
 
           <p className="ask-note">
-            AI assistant. Your messages are processed by Anthropic to answer you. Don’t share sensitive data.{" "}
-            <a href={pathname?.startsWith("/bg") ? "/bg/privacy" : "/privacy"}>Privacy</a>
+            {t.note}{" "}
+            <a href={isBg ? "/bg/privacy" : "/privacy"}>{t.privacy}</a>
           </p>
         </div>
       )}
@@ -236,7 +269,7 @@ export default function AskHrum() {
         aria-controls="ask-panel"
         onClick={() => setOpen((o) => !o)}
       >
-        {open ? "Close" : "Ask HRUM"}
+        {open ? t.toggleClose : "Ask HRUM"}
       </button>
     </div>
   );

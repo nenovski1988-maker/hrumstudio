@@ -71,7 +71,10 @@ function CaseItem({ item }) {
   );
 }
 
-export default function CaseCarousel({ items }) {
+export default function CaseCarousel({
+  items,
+  labels = { prev: "Previous", next: "Next" },
+}) {
   const trackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const dragState = useRef({ dragging: false, startX: 0, startScroll: 0 });
@@ -164,7 +167,7 @@ export default function CaseCarousel({ items }) {
             className="carousel-arrow"
             onClick={goPrev}
             disabled={activeIndex === 0}
-            aria-label="Previous"
+            aria-label={labels.prev}
           >
             ←
           </button>
@@ -173,7 +176,7 @@ export default function CaseCarousel({ items }) {
             className="carousel-arrow"
             onClick={goNext}
             disabled={activeIndex === items.length - 1}
-            aria-label="Next"
+            aria-label={labels.next}
           >
             →
           </button>

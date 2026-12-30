@@ -22,7 +22,7 @@ export default function ToursPage({ lang = "en" }) {
 
       <div className="wrap">
         <div className="product-topbar">
-          <Link href="/" className="back-link">
+          <Link href={lang === "bg" ? "/bg" : "/"} className="back-link">
             ← HRUM STUDIO
           </Link>
 

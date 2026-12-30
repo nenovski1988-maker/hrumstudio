@@ -5,6 +5,24 @@ export default function sitemap() {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
+      alternates: {
+        languages: {
+          en: "https://www.hrumstudio.online",
+          bg: "https://www.hrumstudio.online/bg",
+        },
+      },
+    },
+    {
+      url: "https://www.hrumstudio.online/bg",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 1,
+      alternates: {
+        languages: {
+          en: "https://www.hrumstudio.online",
+          bg: "https://www.hrumstudio.online/bg",
+        },
+      },
     },
     {
       url: "https://www.hrumstudio.online/work/kzm",

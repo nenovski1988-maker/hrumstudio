@@ -2745,3 +2745,25 @@ html.intro-skip #hero-intro {
   color: var(--mint);
 }
 
+
+
+/* =========================================================
+   NAV LANGUAGE SWITCH (EN | BG на началната страница)
+========================================================= */
+
+.nav-lang {
+  flex-shrink: 0;
+  margin-right: var(--space-10);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 700px) {
+  .nav-lang {
+    margin-left: auto;
+    margin-right: var(--space-4);
+  }
+
+  .nav-lang ~ .nav-cta {
+    margin-left: 0;
+  }
+}

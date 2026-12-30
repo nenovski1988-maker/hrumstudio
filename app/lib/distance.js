@@ -8,19 +8,30 @@ const API = "https://api.heigit.org";
 const DEFAULT_ORIGIN = "София, център";
 const SOFIA_CENTER = { lon: 23.3219, lat: 42.6966, label: "София, център" };
 
-async function geocode(text, key) {
-  const t = String(text || "").trim();
-  if (!t || t === DEFAULT_ORIGIN || /^софия,?\s*(център)?$/i.test(t)) return SOFIA_CENTER;
-  const q = new URLSearchParams({ text: t, "boundary.country": "BG", size: "1", lang: "bg" });
-  const res = await fetch(`${API}/pelias/v1/search?${q}`, {
+// „с. Равно поле“ → „Равно поле“ (представките объркват търсенето)
+const cleanPlace = (t) => String(t || "").trim().replace(/^(с|село|гр|град|к\.\s*к|кв|ж\.\s*к)\.?\s+/i, "").trim();
+
+async function pelias(params, key) {
+  const res = await fetch(`${API}/pelias/v1/search?${new URLSearchParams(params)}`, {
     headers: { Authorization: key, Accept: "application/json" },
     signal: AbortSignal.timeout(8000),
     cache: "no-store",
   });
   if (res.status === 429) throw Object.assign(new Error("limit"), { code: "limit" });
   const out = await res.json().catch(() => ({}));
-  const f = out?.features?.[0];
-  if (!res.ok || !f) return null;
+  return res.ok ? out?.features || [] : [];
+}
+
+// Първо търси населени места (град, село), после всичко останало.
+// near: при еднакви имена предпочита по-близкото до началната точка.
+async function geocode(text, key, near) {
+  const t = cleanPlace(text);
+  if (!t || t === DEFAULT_ORIGIN || /^софия,?\s*(център)?$/i.test(t)) return SOFIA_CENTER;
+  const base = { text: t, "boundary.country": "BG", size: "1", lang: "bg" };
+  if (near) Object.assign(base, { "focus.point.lat": String(near.lat), "focus.point.lon": String(near.lon) });
+  let f = (await pelias({ ...base, layers: "locality,localadmin,borough,neighbourhood" }, key))[0];
+  if (!f) f = (await pelias(base, key))[0];
+  if (!f) return null;
   const [lon, lat] = f.geometry.coordinates;
   return { lon, lat, label: f.properties?.label || t };
 }
@@ -31,7 +42,7 @@ export async function roadKm(place, origin = DEFAULT_ORIGIN) {
   if (!key) throw Object.assign(new Error("no key"), { code: "no_key" });
   const from = await geocode(origin || DEFAULT_ORIGIN, key);
   if (!from) throw Object.assign(new Error("origin"), { code: "upstream" });
-  const to = await geocode(place, key);
+  const to = await geocode(place, key, from);
   if (!to) throw Object.assign(new Error("not found"), { code: "not_found" });
   const res = await fetch(`${API}/openrouteservice/v2/directions/driving-car/json`, {
     method: "POST",

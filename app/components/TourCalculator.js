@@ -53,7 +53,7 @@ const T = {
     place: "Town or village of the property",
     placeHint: "Used only to calculate the transport.",
     placeBusy: "Calculating the distance…",
-    placeKm: (km, free) => km > free ? `≈ ${km} km by road — transport is added to the price.` : `≈ ${km} km by road — within ${free} km, transport is free.`,
+    placeKm: (km, free, to) => (km > free ? `≈ ${km} km by road — transport is added to the price.` : `≈ ${km} km by road — within ${free} km, transport is free.`) + (to ? ` Found: ${to}. Not the right place? Add the municipality.` : ""),
     placeErr: { not_found: "We couldn't find this place. Try the town or village name.", rate_limited: "Too many requests. Transport will be confirmed in the offer.", other: "The distance couldn't be calculated. Transport will be confirmed in the offer." },
     placeEmpty: "Enter the town to add transport to the estimate.",
     loading: "Loading current prices…",
@@ -114,7 +114,7 @@ const T = {
     place: "Населено място на обекта",
     placeHint: "Ползва се само за да се сметне транспортът.",
     placeBusy: "Смятаме разстоянието…",
-    placeKm: (km, free) => km > free ? `≈ ${km} км по пътя — транспортът е добавен в цената.` : `≈ ${km} км по пътя — до ${free} км, транспортът е безплатен.`,
+    placeKm: (km, free, to) => (km > free ? `≈ ${km} км по пътя — транспортът е добавен в цената.` : `≈ ${km} км по пътя — до ${free} км, транспортът е безплатен.`) + (to ? ` Намерено: ${to}. Ако не е вярното място, добавете общината.` : ""),
     placeErr: { not_found: "Не намираме това място. Опитайте с името на града или селото.", rate_limited: "Твърде много заявки. Транспортът ще бъде уточнен в офертата.", other: "Разстоянието не можа да се изчисли. Транспортът ще бъде уточнен в офертата." },
     placeEmpty: "Въведете населеното място, за да се добави транспортът.",
     loading: "Зареждат се актуалните цени…",
@@ -246,7 +246,7 @@ export default function TourCalculator({ lang = "en" }) {
       if (seq !== placeSeq.current) return;
       if (r.ok && typeof d.km === "number") {
         setSel((old) => normalizeSelection({ ...old, place: v, km: d.km }));
-        setPlaceState({ status: "ok", km: d.km, error: "" });
+        setPlaceState({ status: "ok", km: d.km, to: d.to || "", error: "" });
       } else {
         setSel((old) => normalizeSelection({ ...old, place: v, km: 0 }));
         setPlaceState({ status: "error", km: 0, error: d.error || "other" });
@@ -264,7 +264,7 @@ export default function TourCalculator({ lang = "en" }) {
   }, [place]);
   const placeMsg =
     placeState.status === "busy" ? t.placeBusy
-    : placeState.status === "ok" ? t.placeKm(placeState.km, freeKm)
+    : placeState.status === "ok" ? t.placeKm(placeState.km, freeKm, placeState.to)
     : placeState.status === "error" ? (t.placeErr[placeState.error] || t.placeErr.other)
     : t.placeHint;
 

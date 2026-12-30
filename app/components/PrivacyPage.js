@@ -76,6 +76,7 @@ function content(lang) {
               <li><strong>Telegram</strong>: кратко известие до студиото, че има ново запитване. Известието не съдържа лични данни: без имена, имейли, телефони и текст на съобщения.</li>
               <li><strong>Anthropic PBC</strong> (САЩ): AI моделът, който отговаря в чата Ask HRUM и в демото. Anthropic не обучава модели с тези данни и ги изтрива до 30 дни, освен ако не се налага по закон или за спазване на правилата му за употреба.</li>
               <li><strong>Google</strong> (Gmail): кореспонденцията, когато ви отговаряме по имейл.</li>
+              <li><strong>Sendinblue SAS (Brevo)</strong> (Франция, ЕС): изпращането на офертите и потвържденията по имейл, когато сте поискали цена от нас.</li>
             </ul>,
             <p key="t">
               Някои от тези доставчици са извън Европейския съюз. Предаването на данни към тях става въз основа на стандартните договорни клаузи на Европейската комисия или на Рамката за защита на данните между ЕС и САЩ, когато доставчикът е сертифициран по нея.
@@ -209,6 +210,7 @@ function content(lang) {
             <li><strong>Telegram</strong>: a short notice to the studio that a new request has arrived. It contains no personal data: no names, emails, phone numbers or message text.</li>
             <li><strong>Anthropic PBC</strong> (USA): the AI model that answers in the Ask HRUM chat and in the demo. Anthropic does not train models on this data and deletes it within 30 days, unless it has to keep it longer by law or to enforce its usage policy.</li>
             <li><strong>Google</strong> (Gmail): correspondence when we reply to you by email.</li>
+            <li><strong>Sendinblue SAS (Brevo)</strong> (France, EU): sending offers and confirmations by email when you have asked us for a price.</li>
           </ul>,
           <p key="t">
             Some of these providers are outside the European Union. Data is transferred to them on the basis of the European Commission’s standard contractual clauses or the EU–US Data Privacy Framework, where the provider is certified under it.

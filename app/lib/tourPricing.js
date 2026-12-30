@@ -25,7 +25,7 @@ export const DEFAULT_PRICES = {
   rush: 25,     // % от тура за спешна изработка
   host: 60,     // хостинг при HRUM STUDIO, на година
   min: 120,     // минимална поръчка
-  freeKm: 30,   // безплатни км в едната посока
+  freeR: 50,    // радиус за безплатен транспорт, км от началната точка
 };
 
 // Разходите за колата — само на сървъра. Към страницата отива само готовата цена на км (kmRate).
@@ -149,8 +149,8 @@ export function computeTourQuote(selection, prices) {
   if (s.ai === "chat") { items.push({ key: "aiChat", value: P.chatS }); monthly = P.chatM; }
   if (s.ai === "avatar") { items.push({ key: "aiAvatar", value: P.avS }); monthly = P.avM; }
 
-  // Транспорт: км над безплатните, отиване и връщане × цена на км
-  const payKm = Math.max(s.km - P.freeKm, 0) * 2;
+  // Транспорт: в радиуса — безплатно; извън него — целият път, отиване и връщане × цена на км
+  const payKm = s.km > P.freeR ? s.km * 2 : 0;
   if (payKm) items.push({ key: "transport", n: payKm, value: payKm * P.kmRate });
 
   let total = items.reduce((t, x) => t + x.value, 0);

@@ -49,11 +49,11 @@ const T = {
     total: "One-off, excl. VAT",
     perMonth: "per month for the AI assistant",
     perYear: "per year for hosting",
-    travel: (free) => `Transport is calculated by road to the property; the first ${free} km each way are free.`,
+    travel: (free) => `Transport is free within ${free} km of Sofia; further away, the whole trip there and back is charged.`,
     place: "Town or village of the property",
     placeHint: "Used only to calculate the transport.",
     placeBusy: "Calculating the distance…",
-    placeKm: (km, free) => km > free ? `≈ ${km} km by road — transport is added to the price.` : `≈ ${km} km by road — within ${free} km, no transport charge.`,
+    placeKm: (km, free) => km > free ? `≈ ${km} km by road — transport is added to the price.` : `≈ ${km} km by road — within ${free} km, transport is free.`,
     placeErr: { not_found: "We couldn't find this place. Try the town or village name.", rate_limited: "Too many requests. Transport will be confirmed in the offer.", other: "The distance couldn't be calculated. Transport will be confirmed in the offer." },
     placeEmpty: "Enter the town to add transport to the estimate.",
     loading: "Loading current prices…",
@@ -110,11 +110,11 @@ const T = {
     total: "Еднократно, без ДДС",
     perMonth: "на месец за AI асистента",
     perYear: "на година за хостинг",
-    travel: (free) => `Транспортът се смята по пътя до обекта; първите ${free} км в едната посока са безплатни.`,
+    travel: (free) => `Транспортът е безплатен до ${free} км от София; при по-далечни обекти се плаща целият път, отиване и връщане.`,
     place: "Населено място на обекта",
     placeHint: "Ползва се само за да се сметне транспортът.",
     placeBusy: "Смятаме разстоянието…",
-    placeKm: (km, free) => km > free ? `≈ ${km} км по пътя — транспортът е добавен в цената.` : `≈ ${km} км по пътя — до ${free} км, без транспорт.`,
+    placeKm: (km, free) => km > free ? `≈ ${km} км по пътя — транспортът е добавен в цената.` : `≈ ${km} км по пътя — до ${free} км, транспортът е безплатен.`,
     placeErr: { not_found: "Не намираме това място. Опитайте с името на града или селото.", rate_limited: "Твърде много заявки. Транспортът ще бъде уточнен в офертата.", other: "Разстоянието не можа да се изчисли. Транспортът ще бъде уточнен в офертата." },
     placeEmpty: "Въведете населеното място, за да се добави транспортът.",
     loading: "Зареждат се актуалните цени…",
@@ -222,7 +222,7 @@ export default function TourCalculator({ lang = "en" }) {
   const set = (k) => (v) => setSel((old) => normalizeSelection({ ...old, [k]: v }));
   const field = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const noGsv = s.type === "sale" || s.type === "rent";
-  const freeKm = (prices || DEFAULT_PRICES).freeKm ?? 30;
+  const freeKm = (prices || DEFAULT_PRICES).freeR ?? 50;
 
   // Населено място → км по пътя (сървърът ги смята; при изпращане ги смята наново)
   async function lookupPlace(value) {

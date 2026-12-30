@@ -32,10 +32,12 @@ export const PUBLIC_PRICE_KEYS = Object.keys(DEFAULT_PRICES);
 // Видове обекти. Ключът отива в запитването, етикетът — в приложението.
 export const OBJECT_TYPES = {
   hotel: "Хотел",
+  villa: "Вила",
   guesthouse: "Airbnb / къща за гости",
-  sale: "Имот за продажба",
-  rent: "Имот под наем",
   venue: "Ресторант / магазин",
+  hall: "Зала за събития",
+  rent: "Имот под наем",
+  sale: "Имот за продажба",
   other: "Друго",
 };
 

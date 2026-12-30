@@ -35,6 +35,27 @@ export async function getTourPrices() {
   }
 }
 
+// Началната точка за транспорта (VOTA → Калкулатор → „Тръгване от“). Кешира се за 5 минути.
+export async function getTourOrigin() {
+  const c = cfg();
+  if (!c) return "София, център";
+  try {
+    const q = `owner=eq.${encodeURIComponent(c.owner)}&col=eq.settings&id=eq.route&select=data`;
+    const r = await fetch(`${c.url}/rest/v1/docs?${q}`, {
+      headers: headers(c.key),
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const rows = await r.json();
+    const o = rows?.[0]?.data?.origin;
+    return typeof o === "string" && o.trim() ? o.trim().slice(0, 200) : "София, център";
+  } catch (e) {
+    console.error("Tours: could not read origin", e?.message);
+    return "София, център";
+  }
+}
+
 // Записва нов контакт в приложението. Връща true при успех.
 // При грешка в логовете НЕ се пишат личните данни.
 export async function saveTourLead(id, data) {

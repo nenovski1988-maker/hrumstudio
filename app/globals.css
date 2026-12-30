@@ -2468,6 +2468,14 @@ html.intro-skip #hero-intro {
   min-width: 0;
 }
 
+.tc-place {
+  max-width: 420px;
+}
+
+.tc-hint.tc-hint-warn {
+  color: var(--gray);
+}
+
 .tc-hint {
   display: block;
   margin-top: var(--space-1);

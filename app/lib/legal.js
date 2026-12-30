@@ -14,7 +14,7 @@ export const LEGAL = {
   email: "hello@hrumstudio.online",
   site: "hrumstudio.online",
   retentionMonths: 12,
-  updated: { bg: "30 декември 2026 г.", en: "30 December 2026" },
+  updated: { bg: "31 декември 2026 г.", en: "31 December 2026" },
 };
 
 export const PRIVACY_URL = { en: "/privacy", bg: "/bg/privacy" };

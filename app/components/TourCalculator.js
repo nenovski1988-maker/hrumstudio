@@ -49,7 +49,13 @@ const T = {
     total: "One-off, excl. VAT",
     perMonth: "per month for the AI assistant",
     perYear: "per year for hosting",
-    travel: "Travel outside Sofia is not included and is agreed separately.",
+    travel: (free) => `Transport is calculated by road to the property; the first ${free} km each way are free.`,
+    place: "Town or village of the property",
+    placeHint: "Used only to calculate the transport.",
+    placeBusy: "Calculating the distance…",
+    placeKm: (km, free) => km > free ? `≈ ${km} km by road — transport is added to the price.` : `≈ ${km} km by road — within ${free} km, no transport charge.`,
+    placeErr: { not_found: "We couldn't find this place. Try the town or village name.", rate_limited: "Too many requests. Transport will be confirmed in the offer.", other: "The distance couldn't be calculated. Transport will be confirmed in the offer." },
+    placeEmpty: "Enter the town to add transport to the estimate.",
     loading: "Loading current prices…",
     reqTitle: "Send this estimate",
     reqText: "We'll reply by email with a confirmed offer. Your selection is sent with the request, so the numbers stay the same.",
@@ -104,7 +110,13 @@ const T = {
     total: "Еднократно, без ДДС",
     perMonth: "на месец за AI асистента",
     perYear: "на година за хостинг",
-    travel: "Транспортът извън София не е включен и се уточнява отделно.",
+    travel: (free) => `Транспортът се смята по пътя до обекта; първите ${free} км в едната посока са безплатни.`,
+    place: "Населено място на обекта",
+    placeHint: "Ползва се само за да се сметне транспортът.",
+    placeBusy: "Смятаме разстоянието…",
+    placeKm: (km, free) => km > free ? `≈ ${km} км по пътя — транспортът е добавен в цената.` : `≈ ${km} км по пътя — до ${free} км, без транспорт.`,
+    placeErr: { not_found: "Не намираме това място. Опитайте с името на града или селото.", rate_limited: "Твърде много заявки. Транспортът ще бъде уточнен в офертата.", other: "Разстоянието не можа да се изчисли. Транспортът ще бъде уточнен в офертата." },
+    placeEmpty: "Въведете населеното място, за да се добави транспортът.",
     loading: "Зареждат се актуалните цени…",
     reqTitle: "Изпратете тази оферта",
     reqText: "Ще ви отговорим по имейл с потвърдена оферта. Изборът ви се изпраща със запитването, така че сумите остават същите.",
@@ -189,6 +201,10 @@ export default function TourCalculator({ lang = "en" }) {
   const [form, setForm] = useState({ object: "", name: "", email: "", phone: "", message: "", website: "" });
   const [state, setState] = useState({ status: "idle", error: "" });
   const opened = useRef(0);
+  const [place, setPlace] = useState("");
+  const [placeState, setPlaceState] = useState({ status: "idle", km: 0, error: "" });
+  const placeSeq = useRef(0);
+  const placeDone = useRef("");
   const base = lang === "bg" ? "/bg/tours" : "/tours";
 
   useEffect(() => {
@@ -206,6 +222,51 @@ export default function TourCalculator({ lang = "en" }) {
   const set = (k) => (v) => setSel((old) => normalizeSelection({ ...old, [k]: v }));
   const field = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const noGsv = s.type === "sale" || s.type === "rent";
+  const freeKm = (prices || DEFAULT_PRICES).freeKm ?? 30;
+
+  // Населено място → км по пътя (сървърът ги смята; при изпращане ги смята наново)
+  async function lookupPlace(value) {
+    const v = value.trim();
+    if (v === placeDone.current) return;
+    placeDone.current = v;
+    const seq = ++placeSeq.current;
+    if (v.length < 2) {
+      setSel((old) => normalizeSelection({ ...old, place: "", km: 0 }));
+      setPlaceState({ status: "idle", km: 0, error: "" });
+      return;
+    }
+    setPlaceState({ status: "busy", km: 0, error: "" });
+    try {
+      const r = await fetch("/api/tour-distance", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ place: v }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (seq !== placeSeq.current) return;
+      if (r.ok && typeof d.km === "number") {
+        setSel((old) => normalizeSelection({ ...old, place: v, km: d.km }));
+        setPlaceState({ status: "ok", km: d.km, error: "" });
+      } else {
+        setSel((old) => normalizeSelection({ ...old, place: v, km: 0 }));
+        setPlaceState({ status: "error", km: 0, error: d.error || "other" });
+      }
+    } catch {
+      if (seq !== placeSeq.current) return;
+      setSel((old) => normalizeSelection({ ...old, place: v, km: 0 }));
+      setPlaceState({ status: "error", km: 0, error: "other" });
+    }
+  }
+  // Смята 1 секунда след като човек спре да пише
+  useEffect(() => {
+    const id = setTimeout(() => lookupPlace(place), 1000);
+    return () => clearTimeout(id);
+  }, [place]);
+  const placeMsg =
+    placeState.status === "busy" ? t.placeBusy
+    : placeState.status === "ok" ? t.placeKm(placeState.km, freeKm)
+    : placeState.status === "error" ? (t.placeErr[placeState.error] || t.placeErr.other)
+    : t.placeHint;
 
   async function submit(e) {
     e.preventDefault();
@@ -246,6 +307,21 @@ export default function TourCalculator({ lang = "en" }) {
           <div className="product-section-label"><span className="mono">01 {t.labels[0]}</span></div>
           <div className="tc-block">
             <Choice name="type" legend={t.type} options={t.types} value={s.type} onChange={set("type")} />
+            <div className="cm-field tc-place">
+              <label className="cm-label" htmlFor="tc-place">{t.place}</label>
+              <input
+                id="tc-place"
+                className="cm-input"
+                maxLength={80}
+                autoComplete="address-level2"
+                value={place}
+                onChange={(e) => setPlace(e.target.value)}
+                onBlur={(e) => lookupPlace(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); lookupPlace(e.currentTarget.value); } }}
+                aria-describedby="tc-place-hint"
+              />
+              <span id="tc-place-hint" className={"tc-hint" + (placeState.status === "error" ? " tc-hint-warn" : "")} aria-live="polite">{placeMsg}</span>
+            </div>
           </div>
         </section>
 
@@ -295,7 +371,7 @@ export default function TourCalculator({ lang = "en" }) {
             </div>
             {q.monthly > 0 && <p className="tc-extra">+ {t.eur(q.monthly)} {t.perMonth}</p>}
             {q.yearly > 0 && <p className="tc-extra">+ {t.eur(q.yearly)} {t.perYear}</p>}
-            <p className="tc-hint">{t.travel}</p>
+            <p className="tc-hint">{s.place && placeState.status === "ok" ? t.travel(freeKm) : t.placeEmpty}</p>
             <p className="tc-hint">{t.notOffer}</p>
           </div>
         </section>

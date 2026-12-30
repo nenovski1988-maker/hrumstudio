@@ -5,7 +5,8 @@
 // и праща в Telegram само кратко известие без лични данни.
 
 import { computeTourQuote, itemLabel, OBJECT_TYPES } from "../../lib/tourPricing";
-import { getTourPrices } from "../../lib/toursStore";
+import { getTourPrices, getTourOrigin } from "../../lib/toursStore";
+import { roadKm } from "../../lib/distance";
 import { saveLead, todaySofia } from "../../lib/leads";
 import { sendTelegram, APP_URL } from "../../lib/telegram";
 
@@ -58,9 +59,19 @@ export async function POST(req) {
 
   if (limited(ip)) return Response.json({ ok: false, error: "rate_limited" }, { status: 429 });
 
+  // Километрите — наново на сървъра по населеното място (не вярваме на числото от браузъра)
+  const raw = body?.selection && typeof body.selection === "object" ? { ...body.selection } : {};
+  const place = str(raw.place, 80);
+  let kmOk = false;
+  raw.km = 0;
+  if (place) {
+    try { raw.km = (await roadKm(place, await getTourOrigin())).km; kmOk = true; }
+    catch (e) { console.error("Tour quote: distance failed", e?.code || "error"); }
+  }
+
   // Сметката — винаги наново, с текущите цени
   const { prices } = await getTourPrices();
-  const q = computeTourQuote(body?.selection, prices);
+  const q = computeTourQuote(raw, prices);
   const s = q.selection;
   const eur = (v) => `${Math.round(v)} €`;
 
@@ -68,7 +79,9 @@ export async function POST(req) {
   const extras = [
     s.ai !== "none" ? `AI асистент: ${q.monthly} € на месец` : "",
     s.host === "hrum" ? `Хостинг при HRUM STUDIO: ${q.yearly} € на година` : "Хостинг: на сайта на клиента",
-    "Транспорт: не е включен (уточнява се)",
+    !place ? "Транспорт: клиентът не е посочил населено място — уточни"
+      : kmOk ? `Населено място: ${place} (${s.km} км в едната посока)`
+      : `Населено място: ${place} — км не бяха изчислени, транспортът не е включен`,
   ].filter(Boolean);
 
   const notes = [
@@ -86,6 +99,7 @@ export async function POST(req) {
     type: OBJECT_TYPES[s.type],
     email,
     contact: [phone, name].filter(Boolean).join(" · "),
+    address: place,
     next: "Отговори на запитването от сайта",
     value: q.total,
     notes,

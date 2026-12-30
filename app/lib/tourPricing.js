@@ -1,7 +1,7 @@
 // Файл: app/lib/tourPricing.js
 // Сметката на калкулатора за виртуални турове — същата формула като в приложението
 // VOTA (app.hrumstudio.online), но само с това, което клиентът избира:
-// без път, нощувки, отстъпка и данъци. Ретушът е винаги включен.
+// с транспорт (по населеното място), без нощувки, отстъпка и данъци. Ретушът е винаги включен.
 // Ползва се и от страницата (за показване), и от сървъра (за запис на запитването),
 // за да няма разминаване между видяното и записаното.
 
@@ -25,7 +25,25 @@ export const DEFAULT_PRICES = {
   rush: 25,     // % от тура за спешна изработка
   host: 60,     // хостинг при HRUM STUDIO, на година
   min: 120,     // минимална поръчка
+  freeKm: 30,   // безплатни км в едната посока
 };
+
+// Разходите за колата — само на сървъра. Към страницата отива само готовата цена на км (kmRate).
+const CAR_DEFAULTS = { carL: 6.3, carFuel: 1.45, carMonth: 60, carKmM: 500, carWearMin: 0.15 };
+
+// Цена на км = гориво (л/100 км × €/л) + амортизация (€ на месец ÷ км на месец, но не под минимума).
+// Същата формула като kmRate() в приложението.
+export function kmRateFrom(raw = {}) {
+  const c = { ...CAR_DEFAULTS };
+  for (const k of Object.keys(CAR_DEFAULTS)) {
+    const n = Number(raw?.[k]);
+    if (Number.isFinite(n) && n >= 0) c[k] = n;
+  }
+  const wear = c.carKmM > 0 ? c.carMonth / c.carKmM : 0;
+  return (c.carL / 100) * c.carFuel + Math.max(wear, c.carWearMin);
+}
+
+DEFAULT_PRICES.kmRate = kmRateFrom(CAR_DEFAULTS);
 
 export const PUBLIC_PRICE_KEYS = Object.keys(DEFAULT_PRICES);
 
@@ -54,6 +72,8 @@ export const DEFAULT_SELECTION = {
   ai: "none",
   rush: false,
   host: "client",
+  place: "",    // населено място на обекта (за транспорта)
+  km: 0,        // км в едната посока — смята ги сървърът по населеното място
 };
 
 const int = (v, min, max) => {
@@ -79,6 +99,8 @@ export function normalizeSelection(raw = {}) {
     ai: ["none", "chat", "avatar"].includes(s.ai) ? s.ai : "none",
     rush: s.rush === true,
     host: s.host === "hrum" ? "hrum" : "client",
+    place: typeof s.place === "string" ? s.place.trim().slice(0, 80) : "",
+    km: int(s.km, 0, 1500),
   };
 }
 
@@ -87,9 +109,13 @@ export function mergePrices(raw) {
   const p = { ...DEFAULT_PRICES };
   if (raw && typeof raw === "object") {
     for (const k of PUBLIC_PRICE_KEYS) {
+      if (k === "kmRate") continue;
       const n = Number(raw[k]);
       if (Number.isFinite(n) && n >= 0) p[k] = n;
     }
+    // От страницата идва готова цена на км; от приложението — разходите за колата
+    const r = Number(raw.kmRate);
+    p.kmRate = Number.isFinite(r) && r >= 0 ? r : kmRateFrom(raw);
   }
   return p;
 }
@@ -102,7 +128,7 @@ function panoCost(n, P) {
 }
 
 // Сметката. Връща позиции {key, n, value}, обща сума (без ДДС), месечна и годишна такса.
-// Същата формула като compute() в приложението с ретуш = да, км = 0, нощувки = 0, отстъпка = 0.
+// Същата формула като compute() в приложението с ретуш = да, нощувки = 0, отстъпка = 0.
 export function computeTourQuote(selection, prices) {
   const s = normalizeSelection(selection);
   const P = mergePrices(prices);
@@ -122,6 +148,10 @@ export function computeTourQuote(selection, prices) {
   let monthly = 0;
   if (s.ai === "chat") { items.push({ key: "aiChat", value: P.chatS }); monthly = P.chatM; }
   if (s.ai === "avatar") { items.push({ key: "aiAvatar", value: P.avS }); monthly = P.avM; }
+
+  // Транспорт: км над безплатните, отиване и връщане × цена на км
+  const payKm = Math.max(s.km - P.freeKm, 0) * 2;
+  if (payKm) items.push({ key: "transport", n: payKm, value: payKm * P.kmRate });
 
   let total = items.reduce((t, x) => t + x.value, 0);
   if (total < P.min) { items.push({ key: "minimum", value: P.min - total }); total = P.min; }
@@ -150,6 +180,7 @@ export const ITEM_LABELS = {
     drone: () => "Drone shoot — aerial 360° panorama",
     aiChat: () => "AI chat assistant — setup",
     aiAvatar: () => "AI avatar assistant — setup",
+    transport: (n) => `Transport ${n} km (there and back)`,
     minimum: () => "Up to the minimum order",
   },
   bg: {
@@ -164,6 +195,7 @@ export const ITEM_LABELS = {
     drone: () => "Заснемане с дрон — 360° панорама от въздуха",
     aiChat: () => "AI чат асистент — изработка",
     aiAvatar: () => "AI аватар — изработка",
+    transport: (n) => `Транспорт ${n} км (отиване и връщане)`,
     minimum: () => "До минималната поръчка",
   },
 };

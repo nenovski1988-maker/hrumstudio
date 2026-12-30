@@ -45,7 +45,7 @@ function content(lang) {
                 <strong>Контактна форма.</strong> Име (по желание), имейл и съобщение. Използваме ги, за да ви отговорим, и ги пазим в нашата система за клиенти. Основание: предприемане на стъпки по ваше искане преди сключване на договор и законен интерес да отговаряме на запитвания (чл. 6, ал. 1, б. „б“ и „е“ от Регламент (ЕС) 2016/679, GDPR).
               </li>
               <li>
-                <strong>Калкулатор за виртуален тур.</strong> Име на обекта, вашето име и телефон (по желание), имейл, съобщение, избраните опции и изчислената цена. Използваме ги, за да ви изпратим оферта и да проследим запитването. Основание: стъпки преди сключване на договор (чл. 6, ал. 1, б. „б“).
+                <strong>Калкулатор за виртуален тур.</strong> Име на обекта, населеното място (за транспорта), вашето име и телефон (по желание), имейл, съобщение, избраните опции и изчислената цена. Използваме ги, за да ви изпратим оферта и да проследим запитването. Основание: стъпки преди сключване на договор (чл. 6, ал. 1, б. „б“).
               </li>
               <li>
                 <strong>Чат асистентът Ask HRUM.</strong> Текстът на съобщенията ви се изпраща на AI модел, за да се генерира отговор. Ако сами поискате студиото да се свърже с вас, името, имейлът и описанието на проекта ви се записват в нашата система за клиенти. Основание: законен интерес да отговаряме на въпроси и стъпки преди договор (чл. 6, ал. 1, б. „е“ и „б“). Самият разговор не се пази при нас.
@@ -77,6 +77,7 @@ function content(lang) {
               <li><strong>Anthropic PBC</strong> (САЩ): AI моделът, който отговаря в чата Ask HRUM и в демото. Anthropic не обучава модели с тези данни и ги изтрива до 30 дни, освен ако не се налага по закон или за спазване на правилата му за употреба.</li>
               <li><strong>Google</strong> (Gmail): кореспонденцията, когато ви отговаряме по имейл.</li>
               <li><strong>Sendinblue SAS (Brevo)</strong> (Франция, ЕС): изпращането на офертите и потвържденията по имейл, когато сте поискали цена от нас.</li>
+              <li><strong>HeiGIT gGmbH</strong> (Германия, ЕС): изчисляването на разстоянието по пътя за транспорта в калкулатора. Получава само населеното място, което въведете, без имената и контактите ви.</li>
             </ul>,
             <p key="t">
               Някои от тези доставчици са извън Европейския съюз. Предаването на данни към тях става въз основа на стандартните договорни клаузи на Европейската комисия или на Рамката за защита на данните между ЕС и САЩ, когато доставчикът е сертифициран по нея.
@@ -179,7 +180,7 @@ function content(lang) {
               <strong>Contact form.</strong> Name (optional), email and message, used to reply to you and kept in our client system. Legal basis: steps taken at your request before entering into a contract, and our legitimate interest in answering enquiries (Art. 6(1)(b) and (f) GDPR).
             </li>
             <li>
-              <strong>Virtual tour calculator.</strong> Property name, your name and phone (optional), email, message, the options you chose and the calculated price, used to send you an offer and follow up your request. Legal basis: steps before entering into a contract (Art. 6(1)(b)).
+              <strong>Virtual tour calculator.</strong> Property name, the town (for transport), your name and phone (optional), email, message, the options you chose and the calculated price, used to send you an offer and follow up your request. Legal basis: steps before entering into a contract (Art. 6(1)(b)).
             </li>
             <li>
               <strong>Ask HRUM chat assistant.</strong> The text of your messages is sent to an AI model to generate a reply. If you ask the studio to contact you, your name, email and project description are saved in our client system. Legal basis: legitimate interest in answering questions and steps before a contract (Art. 6(1)(f) and (b)). The conversation itself is not kept by us.
@@ -211,6 +212,7 @@ function content(lang) {
             <li><strong>Anthropic PBC</strong> (USA): the AI model that answers in the Ask HRUM chat and in the demo. Anthropic does not train models on this data and deletes it within 30 days, unless it has to keep it longer by law or to enforce its usage policy.</li>
             <li><strong>Google</strong> (Gmail): correspondence when we reply to you by email.</li>
             <li><strong>Sendinblue SAS (Brevo)</strong> (France, EU): sending offers and confirmations by email when you have asked us for a price.</li>
+            <li><strong>HeiGIT gGmbH</strong> (Germany, EU): calculating the road distance for transport in the price calculator. It receives only the town you enter, not your name or contact details.</li>
           </ul>,
           <p key="t">
             Some of these providers are outside the European Union. Data is transferred to them on the basis of the European Commission’s standard contractual clauses or the EU–US Data Privacy Framework, where the provider is certified under it.

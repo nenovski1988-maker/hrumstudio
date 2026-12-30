@@ -10,7 +10,7 @@ export const todaySofia = () =>
 
 const newId = () => "web" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
-// fields: name, type, email, contact, notes, next, value, source, quote
+// fields: name, type, email, contact, address, notes, next, value, source, quote
 // Връща true, ако контактът е записан.
 export async function saveLead(fields) {
   const now = Date.now();
@@ -21,6 +21,7 @@ export async function saveLead(fields) {
     lead: "Миро",
     email: fields.email || "",
     contact: fields.contact || "",
+    address: fields.address || "",
     status: "Активен",
     reply: "Да",
     channel: "Друго",

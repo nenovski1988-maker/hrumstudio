@@ -17,8 +17,8 @@ export const HOME_CONTENT = {
     hero: {
       h1: ["Ideas worth", "building."],
       lede:
-        "I design and build custom software, websites and digital products — and 360° virtual tours with an AI concierge for hotels, spas and venues.",
-      toursButton: "Virtual tours for hotels →",
+        "I design and build custom software, websites and digital products — and 360° virtual tours with an AI assistant for hotels, villas, restaurants, shops, event halls and rental properties.",
+      toursButton: "360° virtual tours →",
       workButton: "See what I’ve built",
       meta: [
         ["BASED", "Sofia, Bulgaria"],
@@ -30,9 +30,9 @@ export const HOME_CONTENT = {
     toursSection: {
       h2: "Step inside before you book.",
       text:
-        "360° virtual tours with an AI concierge for hotels, spas and venues. Walk through the demo — the hotel is fictional, the experience is real.",
-      ctaText: "Run a hotel, spa or venue? I can build one for yours.",
-      ctaPrimary: "Virtual tours for hotels →",
+        "360° virtual tours with an AI assistant for hotels, villas, guesthouses, restaurants, shops, event halls and rental properties. Walk through the demo — the hotel is fictional, the experience is real.",
+      ctaText: "Have a hotel, villa, restaurant, shop, hall or a property for rent? I can build one for yours.",
+      ctaPrimary: "More about the tours →",
       ctaCalculator: "Calculate the price",
     },
 
@@ -141,8 +141,8 @@ export const HOME_CONTENT = {
         index: "01 — TIHIYA VRAH",
         title: "A hotel you can walk through — and talk to.",
         description:
-          "A concept virtual tour of a fictional Rhodope spa hotel: 360° lobby, room, restaurant and spa, a panoramic glass elevator with a moving view, and Vela — an AI concierge that answers guest questions and walks them through the hotel.",
-        tags: ["360° virtual tour", "AI concierge", "Concept demo"],
+          "A concept virtual tour of a fictional Rhodope spa hotel: 360° lobby, room, restaurant and spa, a panoramic glass elevator with a moving view, and Vela — an AI receptionist that answers guest questions and walks them through the hotel.",
+        tags: ["360° virtual tour", "AI receptionist", "Concept demo"],
         status: "CONCEPT DEMO",
         visual: "fill-tour",
         image: "/tihiya-vrah-hero.jpg",
@@ -213,8 +213,8 @@ export const HOME_CONTENT = {
     hero: {
       h1: ["Идеи, които заслужават", "да оживеят."],
       lede:
-        "Проектирам и изработвам софтуер, сайтове и дигитални продукти по поръчка, както и 360° виртуални турове с AI консиерж за хотели, СПА центрове и заведения.",
-      toursButton: "Виртуални турове за хотели →",
+        "Проектирам и изработвам софтуер, сайтове и дигитални продукти по поръчка, както и 360° виртуални турове с AI асистент за хотели, вили, ресторанти, магазини, зали за събития и имоти под наем.",
+      toursButton: "360° виртуални турове →",
       workButton: "Вижте какво съм направил",
       meta: [
         ["БАЗА", "София, България"],
@@ -226,9 +226,9 @@ export const HOME_CONTENT = {
     toursSection: {
       h2: "Разгледайте, преди да резервирате.",
       text:
-        "360° виртуални турове с AI консиерж за хотели, СПА центрове и заведения. Разходете се из демото: хотелът е измислен, но преживяването е истинско.",
-      ctaText: "Имате хотел, СПА или заведение? Мога да направя такъв тур и за вас.",
-      ctaPrimary: "Виртуални турове за хотели →",
+        "360° виртуални турове с AI асистент за хотели, вили, къщи за гости, ресторанти, магазини, зали за събития и имоти под наем. Разходете се из демото: хотелът е измислен, но преживяването е истинско.",
+      ctaText: "Имате хотел, вила, ресторант, магазин, зала или имот под наем? Мога да направя такъв тур и за вас.",
+      ctaPrimary: "Повече за туровете →",
       ctaCalculator: "Изчислете цената",
     },
 
@@ -337,8 +337,8 @@ export const HOME_CONTENT = {
         index: "01 — ТИХИЯ ВРЪХ",
         title: "Хотел, из който можете да се разходите и с който можете да говорите.",
         description:
-          "Концептуален виртуален тур на измислен СПА хотел в Родопите: 360° лоби, стая, ресторант и СПА, панорамен стъклен асансьор с движеща се гледка и Вела, AI консиерж, който отговаря на въпросите на гостите и ги развежда из хотела.",
-        tags: ["360° виртуален тур", "AI консиерж", "Демо"],
+          "Концептуален виртуален тур на измислен СПА хотел в Родопите: 360° лоби, стая, ресторант и СПА, панорамен стъклен асансьор с движеща се гледка и Вела, AI рецепционист, който отговаря на въпросите на гостите и ги развежда из хотела.",
+        tags: ["360° виртуален тур", "AI рецепционист", "Демо"],
         status: "ДЕМО",
         visual: "fill-tour",
         image: "/tihiya-vrah-hero.jpg",

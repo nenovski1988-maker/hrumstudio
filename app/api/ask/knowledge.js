@@ -26,7 +26,7 @@ SERVICES
 - E-commerce: online stores with catalog, product personalisation and a custom admin panel for orders.
 - Custom software and web apps, SaaS platforms, PWAs, Windows desktop tools.
 - AI features: chat assistants on websites, AI assistants inside apps, AI email assistant setup (Inbox Radar).
-- 360° virtual tours with an AI concierge for hotels, spas and venues (see the Tihiya Vrah demo).
+- 360° virtual tours with an AI assistant for any place people walk into: hotels, villas, guesthouses, restaurants, shops, event halls and rental properties (see the Tihiya Vrah demo).
 - "Making what you already have work":
   01 SEO & visibility: technical SEO, structured data, sitemaps, Google Search Console.
   02 Hosting & deployment: getting a site properly online, fast, and set up to update itself when changes are pushed.
@@ -48,11 +48,11 @@ PRODUCTS (MIRO'S OWN SOFTWARE)
    Published packages: SETUP, EUR 49 one-time (full setup, initial cleanup, one week of fine-tuning). SETUP + CARE, EUR 49 + EUR 7 per month (adds ongoing rule changes, new senders and priority support).
    Privacy: everything runs in the client's own Claude and Gmail accounts; Miro never copies or stores messages, and his access ends when setup is done. Requires a paid Claude plan and a Gmail account. Page: hrumstudio.online/products/inbox-radar
 
-VIRTUAL TOURS WITH AN AI CONCIERGE (FOR HOTELS, SPAS, VENUES)
+VIRTUAL TOURS WITH AN AI ASSISTANT (HOTELS, VILLAS, GUESTHOUSES, RESTAURANTS, SHOPS, EVENT HALLS, RENTAL PROPERTIES)
 Demo: "Tihiya Vrah" at hrumstudio.online/demo/tihiya-vrah, status: concept demo. A virtual tour of a fictional Rhodope spa hotel (the hotel is invented, the experience is real): 360° views of the entrance, lobby/reception, a room, the restaurant and the spa, a panoramic glass elevator with a moving view, and Vela, an AI concierge that answers guest questions about the hotel and can show guests places in the tour.
-What this means for a real business: Miro can build a similar 360° tour with an AI assistant trained on that hotel's or venue's own information (rooms, prices, services, rules), so guests can explore and get answers before booking. Details and pricing are discussed per project.
+What this means for a real business: the tours are not only for hotels. Miro can build a similar 360° tour for a hotel, villa, guesthouse, restaurant, shop, event hall or rental property, with an AI assistant trained on that place's own information (rooms, menu, prices, services, rules), so visitors can explore and get answers before they come or book. Details and pricing are discussed per project.
 Service page: hrumstudio.online/tours (in Bulgarian: hrumstudio.online/bg/tours).
-Terms: available anywhere in Bulgaria. Drone views of the building and surroundings are optional and are filmed by a hired licensed drone operator (a partner), not by Miro himself. The AI concierge is a chat assistant; an avatar concierge is available on request for an extra charge. Price is by quote only, depending on the size of the hotel, how many spaces are shown and whether drone footage or an avatar is included.
+Terms: available anywhere in Bulgaria. An aerial 360° drone panorama is optional and are filmed by a hired licensed drone operator (a partner), not by Miro himself. The AI assistant is a chat assistant; an avatar assistant is available on request for an extra charge. Price depends on the size of the place, how many spaces are shown and whether a drone panorama or an avatar is included. Visitors can get an estimate with the online calculator at hrumstudio.online/tours/calculator (Bulgarian: /bg/tours/calculator) or ask for a quote.
 
 PRICING
 ${PRICE_RANGES}

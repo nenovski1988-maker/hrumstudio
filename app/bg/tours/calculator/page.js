@@ -6,7 +6,7 @@ const URL = "https://www.hrumstudio.online/bg/tours/calculator";
 
 export const metadata = {
   title: { absolute: "Калкулатор за виртуален тур — HRUM STUDIO" },
-  description: "Изчислете ориентировъчната цена на 360° виртуален тур с AI асистент за вашия хотел, къща за гости или имот.",
+  description: "Изчислете ориентировъчната цена на 360° виртуален тур с AI асистент за вашия хотел, вила, ресторант, магазин, зала или имот.",
   alternates: {
     canonical: URL,
     languages: { en: "https://www.hrumstudio.online/tours/calculator", bg: URL },

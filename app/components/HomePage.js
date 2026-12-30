@@ -38,7 +38,7 @@ const structuredData = {
       founder: { "@id": "https://www.hrumstudio.online/#person" },
       email: "hello@hrumstudio.online",
       description:
-        "Independent software developer and product builder based in Bulgaria. Custom software, websites, digital products and 360° virtual tours for hotels.",
+        "Independent software developer and product builder based in Bulgaria. Custom software, websites, digital products and 360° virtual tours for hotels, venues and properties.",
       sameAs: ["https://github.com/nenovski1988-maker"],
     },
   ],
